@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Automotive TARA | ISO 21434 Registry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f0f4f8;
+            --surface: #ffffff;
+            --surface2: #f8fafc;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text2: #475569;
+            --text3: #94a3b8;
+            --accent: #3b82f6;
+            --accent2: #6366f1;
+            --header-bg: #0f172a;
+            --panel-bg: #ffffff;
+            --panel-tabs-bg: #f8fafc;
+            --row-hover: #f0f7ff;
+            --th-bg: #f1f5f9;
+            --shadow: 0 4px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.13);
+            --radius: 12px;
+            --transition: all 0.2s ease;
+        }
+        body.dark {
+            --bg: #0a0f1e;
+            --surface: #111827;
+            --surface2: #0f172a;
+            --border: #1e293b;
+            --text: #f1f5f9;
+            --text2: #94a3b8;
+            --text3: #475569;
+            --header-bg: #060c18;
+            --panel-bg: #111827;
+            --panel-tabs-bg: #0a0f1e;
+            --row-hover: #1a2744;
+            --th-bg: #0a0f1e;
+            --shadow: 0 4px 24px rgba(0,0,0,0.4);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 13px;
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* ── HEADER ── */
+        .tara-header {
+            background: var(--header-bg);
+            color: white;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .header-accent {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #6366f1, #8b5cf6, #3b82f6);
+            background-size: 200% 100%;
+            animation: gradientShift 4s linear infinite;
+        }
+        @keyframes gradientShift { 0%{background-position:0%} 100%{background-position:200%} }
+
+        .header-brand { display:flex; align-items:center; gap:12px; }
+        .header-logo {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+        .header-title { font-size: 15px; font-weight: 800; letter-spacing: -0.3px; }
+        .header-sub { font-size: 10px; color: rgba(255,255,255,0.45); margin-top: 1px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+        .header-actions { display:flex; gap:8px; align-items:center; }
+        .hbtn {
+            display: flex; align-items: center; gap: 6px;
+            padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+            cursor: pointer; transition: var(--transition); border: none;
+            white-space: nowrap;
+        }
+        .hbtn-ghost {
+            background: rgba(255,255,255,0.07);
+            color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .hbtn-ghost:hover { background: rgba(255,255,255,0.14); color: #fff; }
+        .hbtn-blue { background: #3b82f6; color: #fff; }
+        .hbtn-blue:hover { background: #2563eb; }
+        .hbtn-green { background: #10b981; color: #fff; }
+        .hbtn-green:hover { background: #059669; }
+        .hbtn-theme {
+            background: rgba(255,255,255,0.07);
+            color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px; width: 36px; height: 36px;
+            padding: 0; display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+        }
+        .hbtn-theme:hover { background: rgba(255,255,255,0.15); }
+        .hdivider { width:1px; height:24px; background:rgba(255,255,255,0.1); margin:0 2px; }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            display: flex; gap: 16px; padding: 16px 24px; flex-wrap: wrap;
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 18px;
+            display: flex; align-items: center; gap: 12px;
+            flex: 1; min-width: 140px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .stat-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+        .stat-icon {
+            width: 38px; height: 38px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+        }
+        .si-blue { background: #dbeafe; }
+        .si-rose { background: #fce7f3; }
+        .si-green { background: #d1fae5; }
+        .si-amber { background: #fef3c7; }
+        body.dark .si-blue { background: #1e3a5f; }
+        body.dark .si-rose { background: #4a0d2e; }
+        body.dark .si-green { background: #052e16; }
+        body.dark .si-amber { background: #451a03; }
+        .stat-val { font-size: 22px; font-weight: 800; color: var(--text); line-height: 1; }
+        .stat-lbl { font-size: 10px; color: var(--text3); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; margin-top: 2px; }
+
+        /* ── TABLE WRAPPER ── */
+        .table-wrapper {
+            background: var(--surface);
+            margin: 0 24px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .table-toolbar {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--surface2);
+        }
+        .table-toolbar-title { font-weight: 700; font-size: 13px; color: var(--text); display:flex;align-items:center;gap:8px; }
+        .table-scroll { overflow-x: auto; }
+        .tara-table { width: 100%; border-collapse: collapse; min-width: 1700px; }
+        .tara-table thead tr {
+            background: var(--th-bg);
+            border-bottom: 2px solid var(--border);
+        }
+        .tara-table th {
+            padding: 11px 12px;
+            border-right: 1px solid var(--border);
+            color: var(--text2);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+        }
+        .tara-table th:last-child { border-right: none; }
+        .tara-table tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+        .tara-table tbody tr:last-child { border-bottom: none; }
+        .tara-table tbody tr:hover { background: var(--row-hover); }
+        .tara-table td {
+            padding: 10px 12px;
+            vertical-align: middle;
+            border-right: 1px solid var(--border);
+            color: var(--text);
+        }
+        .tara-table td:last-child { border-right: none; }
+
+        .cell-name { font-weight: 600; font-size: 12px; color: var(--text); }
+        .cell-sub { font-size: 10px; color: var(--text2); margin-top: 3px; line-height: 1.4; }
+
+        /* badges */
+        .risk-badge {
+            font-weight: 700; padding: 4px 10px; border-radius: 20px;
+            display: inline-block; text-align: center; font-size: 10px;
+            letter-spacing: 0.5px; white-space: nowrap;
+        }
+        .critical { background: #450a0a; color: #fca5a5; }
+        .high     { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+        .medium   { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+        .low      { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+        body.dark .high   { background: #4c0519; color: #fca5a5; border-color:#9f1239; }
+        body.dark .medium { background: #451a03; color: #fcd34d; border-color:#92400e; }
+        body.dark .low    { background: #052e16; color: #86efac; border-color:#166534; }
+
+        .risk-score-pill {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 34px; height: 34px; border-radius: 50%;
+            font-weight: 800; font-size: 13px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: #fff;
+        }
+
+        .vec-badge {
+            display: inline-block; padding: 3px 9px; border-radius: 20px;
+            font-size: 10px; font-weight: 700; letter-spacing: 0.3px;
+        }
+        .vec-Remote   { background:#fef9c3; color:#854d0e; }
+        .vec-Local    { background:#dcfce7; color:#166534; }
+        .vec-Physical { background:#fce7f3; color:#9d174d; }
+        body.dark .vec-Remote   { background:#451a03; color:#fcd34d; }
+        body.dark .vec-Local    { background:#052e16; color:#86efac; }
+        body.dark .vec-Physical { background:#4a0d2e; color:#f9a8d4; }
+
+        .prop-badge {
+            display: inline-block; padding: 3px 9px; border-radius: 20px;
+            font-size: 10px; font-weight: 700;
+        }
+        .prop-Integrity       { background:#dbeafe; color:#1d4ed8; }
+        .prop-Confidentiality { background:#f3e8ff; color:#7e22ce; }
+        .prop-Availability    { background:#fef9c3; color:#854d0e; }
+        .prop-Authenticity    { background:#dcfce7; color:#166534; }
+        .prop-Authorization   { background:#ffe4e6; color:#be123c; }
+        body.dark .prop-Integrity       { background:#1e3a5f; color:#93c5fd; }
+        body.dark .prop-Confidentiality { background:#2e1065; color:#d8b4fe; }
+        body.dark .prop-Availability    { background:#451a03; color:#fcd34d; }
+        body.dark .prop-Authenticity    { background:#052e16; color:#86efac; }
+        body.dark .prop-Authorization   { background:#4c0519; color:#fca5a5; }
+
+        .form-select, .form-control {
+            background: var(--surface); color: var(--text) !important; border-color: var(--border);
+            font-size: 12px; -webkit-text-fill-color: var(--text);
+        }
+        .form-select:focus, .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+        .form-select option { background: var(--surface); color: var(--text) !important; -webkit-text-fill-color: var(--text); }
+        #taraBody select { color: var(--text) !important; -webkit-text-fill-color: var(--text); }
+        #taraBody select option { color: var(--text) !important; background: var(--surface); }
+
+        /* ── Fix browser autofill white background ── */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active,
+        textarea:-webkit-autofill,
+        textarea:-webkit-autofill:hover,
+        textarea:-webkit-autofill:focus,
+        textarea:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0px 1000px var(--surface) inset !important;
+            box-shadow: 0 0 0px 1000px var(--surface) inset !important;
+            -webkit-text-fill-color: var(--text) !important;
+            caret-color: var(--text) !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+        body.dark input:-webkit-autofill,
+        body.dark input:-webkit-autofill:hover,
+        body.dark input:-webkit-autofill:focus,
+        body.dark input:-webkit-autofill:active,
+        body.dark textarea:-webkit-autofill,
+        body.dark textarea:-webkit-autofill:hover,
+        body.dark textarea:-webkit-autofill:focus,
+        body.dark textarea:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0px 1000px #1e293b inset !important;
+            box-shadow: 0 0 0px 1000px #1e293b inset !important;
+            -webkit-text-fill-color: #f1f5f9 !important;
+            caret-color: #f1f5f9 !important;
+        }
+        .btn-row-del {
+            width: 28px; height: 28px; border-radius: 6px;
+            background: none; border: 1px solid var(--border);
+            color: var(--text3); cursor: pointer; font-size: 14px;
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition);
+        }
+        .btn-row-del:hover { background: #fee2e2; border-color:#fecaca; color:#dc2626; }
+
+        /* ── DB PANEL ── */
+        .db-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1050; backdrop-filter: blur(4px); }
+        .db-overlay.open { display:flex; align-items:flex-start; justify-content:flex-end; }
+        .db-panel {
+            background: var(--panel-bg);
+            width: 720px; max-width: 95vw; height: 100vh;
+            overflow-y: auto; display: flex; flex-direction: column;
+            box-shadow: -12px 0 60px rgba(0,0,0,0.25);
+            border-left: 1px solid var(--border);
+            animation: slideIn 0.25s ease;
+        }
+        @keyframes slideIn { from{transform:translateX(40px);opacity:0} to{transform:translateX(0);opacity:1} }
+        .db-panel-header {
+            background: var(--header-bg);
+            color: #fff; padding: 20px 24px;
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(90deg,#3b82f6,#6366f1) 1;
+            position: sticky; top: 0; z-index: 10;
+        }
+        .db-panel-header h5 { margin:0; font-size:16px; font-weight:800; }
+        .db-tabs {
+            display: flex; gap: 4px; padding: 12px 16px;
+            background: var(--panel-tabs-bg);
+            border-bottom: 1px solid var(--border);
+        }
+        .db-tab {
+            padding: 7px 16px; border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent; font-size: 12px; font-weight: 600;
+            cursor: pointer; color: var(--text2); transition: var(--transition);
+        }
+        .db-tab.active {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: #fff; border-color: transparent;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.35);
+        }
+        .db-tab:hover:not(.active) { background: var(--border); color: var(--text); }
+        .db-panel-body { padding: 20px; flex: 1; background: var(--panel-bg); }
+
+        /* Forms */
+        .add-form {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px; padding: 18px; margin-bottom: 20px;
+        }
+        .add-form-title {
+            font-weight: 700; font-size: 13px; color: var(--text);
+            margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+        }
+        .form-label { font-size: 11px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
+        .add-form textarea { resize: vertical; min-height: 60px; }
+
+        /* Records */
+        .db-record {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px; padding: 12px 16px;
+            margin-bottom: 8px; display: flex; align-items: flex-start; gap: 12px;
+            transition: var(--transition);
+        }
+        .db-record:hover { border-color: #93c5fd; box-shadow: 0 2px 12px rgba(59,130,246,0.1); transform: translateY(-1px); }
+        .db-record.editing { border-color: #3b82f6; background: var(--row-hover); }
+        .rec-id {
+            font-family: 'Inter', monospace; font-size: 11px; font-weight: 800;
+            padding: 4px 10px; border-radius: 6px; white-space: nowrap;
+            min-width: 52px; text-align: center; flex-shrink: 0; margin-top: 2px;
+        }
+        .rec-id.asset  { background: #dbeafe; color: #1d4ed8; }
+        .rec-id.threat { background: #fce7f3; color: #9d174d; }
+        .rec-id.mit    { background: #d1fae5; color: #065f46; }
+        body.dark .rec-id.asset  { background: #1e3a5f; color: #93c5fd; }
+        body.dark .rec-id.threat { background: #4a0d2e; color: #f9a8d4; }
+        body.dark .rec-id.mit    { background: #052e16; color: #86efac; }
+        .rec-body { flex: 1; min-width: 0; }
+        .rec-name { font-weight: 700; font-size: 13px; color: var(--text); }
+        .rec-detail { font-size: 11px; color: var(--text2); margin-top: 3px; line-height: 1.5; }
+        .rec-chips { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+        .chip { font-size: 10px; padding: 2px 9px; border-radius: 20px; font-weight: 700; }
+        .chip-Integrity { background:#dbeafe; color:#1d4ed8; }
+        .chip-Confidentiality { background:#f3e8ff; color:#7e22ce; }
+        .chip-Availability { background:#fef9c3; color:#854d0e; }
+        .chip-Authenticity { background:#dcfce7; color:#166534; }
+        .chip-Authorization { background:#ffe4e6; color:#be123c; }
+        .chip-Remote { background:#fde68a; color:#92400e; }
+        .chip-Local  { background:#bbf7d0; color:#065f46; }
+        .chip-Physical { background:#fecaca; color:#991b1b; }
+        body.dark .chip-Integrity { background:#1e3a5f; color:#93c5fd; }
+        body.dark .chip-Confidentiality { background:#2e1065; color:#d8b4fe; }
+        body.dark .chip-Availability { background:#451a03; color:#fcd34d; }
+        body.dark .chip-Authenticity { background:#052e16; color:#86efac; }
+        body.dark .chip-Authorization { background:#4c0519; color:#fca5a5; }
+        body.dark .chip-Remote { background:#451a03; color:#fcd34d; }
+        body.dark .chip-Local  { background:#052e16; color:#86efac; }
+        body.dark .chip-Physical { background:#4a0d2e; color:#f9a8d4; }
+
+        .rec-actions { display: flex; gap: 5px; align-items: flex-start; flex-shrink: 0; }
+        .btn-edit {
+            background: none; border: 1px solid var(--border); border-radius: 6px;
+            padding: 4px 10px; font-size: 11px; cursor: pointer; color: var(--text2);
+            font-weight: 600; transition: var(--transition);
+        }
+        .btn-edit:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .btn-del {
+            background: none; border: 1px solid #fecaca; border-radius: 6px;
+            padding: 4px 10px; font-size: 11px; cursor: pointer; color: #dc2626;
+            font-weight: 600; transition: var(--transition);
+        }
+        .btn-del:hover { background: #fee2e2; }
+        .inline-field {
+            width: 100%; font-size: 12px; margin-top: 5px; padding: 6px 10px;
+            border: 1px solid #93c5fd; border-radius: 6px;
+            background: var(--surface); color: var(--text) !important;
+            -webkit-text-fill-color: var(--text);
+        }
+        .inline-field-row { display: flex; gap: 6px; margin-top: 5px; }
+        .inline-field-row select {
+            flex: 1; font-size: 12px; padding: 5px 8px;
+            border: 1px solid #93c5fd; border-radius: 6px;
+            background: var(--surface); color: var(--text) !important;
+            -webkit-text-fill-color: var(--text);
+        }
+        .search-box {
+            padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px;
+            font-size: 12px; width: 100%; margin-bottom: 12px;
+            background: var(--surface); color: var(--text) !important;
+            -webkit-text-fill-color: var(--text);
+            transition: var(--transition);
+        }
+        /* Dark mode — force visible text in all DB manager inputs */
+        body.dark .form-control,
+        body.dark .form-select,
+        body.dark .inline-field,
+        body.dark .inline-field-row select,
+        body.dark .search-box {
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+            -webkit-text-fill-color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+        body.dark .form-control::placeholder,
+        body.dark .form-select::placeholder,
+        body.dark .inline-field::placeholder,
+        body.dark .search-box::placeholder {
+            color: #64748b !important;
+            -webkit-text-fill-color: #64748b !important;
+        }
+        body.dark .form-control option,
+        body.dark .form-select option,
+        body.dark .inline-field-row select option {
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark .add-form {
+            background: #0f172a !important;
+            border-color: #1e293b !important;
+        }
+        .search-box:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+        .rec-count { font-size: 11px; color: var(--text3); margin-bottom: 10px; font-weight: 600; }
+
+
+        /* ── HISTORY MODAL ── */
+        .hist-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1060; backdrop-filter:blur(5px); align-items:center; justify-content:center; }
+        .hist-overlay.open { display:flex; }
+        .hist-modal {
+            background: var(--surface);
+            border-radius: 16px;
+            width: 900px; max-width: 95vw;
+            max-height: 85vh;
+            display: flex; flex-direction: column;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+            border: 1px solid var(--border);
+            animation: histSlide 0.25s ease;
+        }
+        @keyframes histSlide { from{transform:translateY(24px);opacity:0} to{transform:translateY(0);opacity:1} }
+        .hist-header {
+            background: var(--header-bg);
+            color: #fff;
+            padding: 18px 24px;
+            border-radius: 16px 16px 0 0;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(90deg,#6366f1,#3b82f6) 1;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+        .hist-header h5 { margin:0; font-size:15px; font-weight:800; }
+        .hist-body { padding: 20px; overflow-y: auto; flex: 1; }
+        .hist-empty { text-align:center; padding: 48px 20px; color: var(--text3); font-size:14px; }
+        .hist-empty-icon { font-size: 40px; margin-bottom: 12px; }
+        .hist-entry {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex; align-items: flex-start; gap: 14px;
+            transition: var(--transition);
+        }
+        .hist-entry:hover { border-color: #93c5fd; box-shadow: 0 2px 12px rgba(99,102,241,0.12); }
+        .hist-num {
+            background: linear-gradient(135deg,#6366f1,#3b82f6);
+            color: #fff;
+            font-size: 11px; font-weight: 800;
+            padding: 4px 10px; border-radius: 20px;
+            white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+        }
+        .hist-content { flex: 1; min-width: 0; }
+        .hist-row1 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+        .hist-badge {
+            font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px;
+        }
+        .hist-time { font-size: 10px; color: var(--text3); font-weight: 600; margin-left: auto; white-space: nowrap; }
+        .hist-details { font-size: 11px; color: var(--text2); line-height: 1.7; }
+        .hist-details span { font-weight: 700; color: var(--text); }
+        .hist-del-btn {
+            background: none; border: 1px solid #fecaca; border-radius: 6px;
+            padding: 5px 10px; font-size: 11px; cursor: pointer; color: #dc2626;
+            font-weight: 600; transition: var(--transition); flex-shrink: 0; white-space: nowrap;
+        }
+        .hist-del-btn:hover { background: #fee2e2; }
+        .hist-footer {
+            padding: 14px 20px; border-top: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--surface2); border-radius: 0 0 16px 16px;
+        }
+        .hist-count-label { font-size: 12px; color: var(--text3); font-weight: 600; }
+        .hist-clear-btn {
+            background: none; border: 1px solid #fecaca; border-radius: 8px;
+            padding: 6px 14px; font-size: 12px; cursor: pointer; color: #dc2626;
+            font-weight: 600; transition: var(--transition);
+        }
+        .hist-clear-btn:hover { background: #fee2e2; }
+
+
+        /* ── ROW NOTES ── */
+        .row-notes {
+            width: 100%; min-width: 120px;
+            font-size: 11px; padding: 5px 8px;
+            border: 1px solid var(--border); border-radius: 6px;
+            background: var(--surface2); color: var(--text);
+            resize: none; line-height: 1.4;
+            font-family: inherit; transition: var(--transition);
+        }
+        .row-notes:focus { outline: none; border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 2px rgba(59,130,246,0.12); }
+        .row-notes::placeholder { color: var(--text3); }
+
+        /* ── FILTER / SEARCH BAR ── */
+        .filter-bar {
+            display: flex; gap: 10px; align-items: center;
+            padding: 10px 18px; border-bottom: 1px solid var(--border);
+            background: var(--surface); flex-wrap: wrap;
+        }
+        .filter-bar label { font-size: 11px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+        .filter-select {
+            padding: 5px 10px; border: 1px solid var(--border); border-radius: 7px;
+            font-size: 12px; font-weight: 500; background: var(--surface2); color: var(--text);
+            cursor: pointer; transition: var(--transition);
+        }
+        .filter-select:focus { outline: none; border-color: var(--accent); }
+        .filter-search {
+            flex: 1; min-width: 160px; padding: 5px 12px;
+            border: 1px solid var(--border); border-radius: 7px;
+            font-size: 12px; background: var(--surface2); color: var(--text);
+            transition: var(--transition);
+        }
+        .filter-search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(59,130,246,0.12); }
+        .filter-search::placeholder { color: var(--text3); }
+        .filter-clear { font-size: 11px; color: var(--accent); cursor: pointer; font-weight: 600; white-space: nowrap; background: none; border: none; padding: 4px 8px; border-radius: 6px; transition: var(--transition); }
+        .filter-clear:hover { background: var(--row-hover); }
+
+        /* ── SESSION SAVE INDICATOR ── */
+        .session-dot {
+            width: 8px; height: 8px; border-radius: 50%; background: #10b981;
+            display: inline-block; margin-right: 5px;
+            box-shadow: 0 0 0 2px rgba(16,185,129,0.3);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.85)} }
+        .session-dot.dirty { background: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,0.3); }
+
+        /* ── DARK MODE STAT CARDS ── */
+        body.dark .stat-card[style*="border-left:3px solid #dc2626"] .stat-icon { background: #450a0a !important; }
+        body.dark .stat-card[style*="border-left:3px solid #e11d48"] .stat-icon { background: #4c0519 !important; }
+        body.dark .stat-card[style*="border-left:3px solid #d97706"] .stat-icon { background: #451a03 !important; }
+        body.dark .stat-card[style*="border-left:3px solid #16a34a"] .stat-icon { background: #052e16 !important; }
+
+        /* Toast */
+        #toast {
+            position: fixed; bottom: 24px; right: 24px;
+            background: #0f172a; color: #fff;
+            padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600;
+            z-index: 9999; opacity: 0; transform: translateY(12px);
+            transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+            pointer-events: none; border-left: 4px solid #3b82f6;
+            min-width: 220px; box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+        }
+        #toast.show { opacity: 1; transform: translateY(0); }
+
+        /* ── ASSET / THREAT / MIT TOOLTIP ── */
+        #taraTooltip {
+            position: fixed;
+            z-index: 99999;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px 16px;
+            width: 320px;
+            max-width: 340px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        #taraTooltip.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #taraTooltip .tp-id {
+            display: inline-block;
+            font-size: 10px; font-weight: 800; letter-spacing: 0.6px;
+            text-transform: uppercase; padding: 2px 9px;
+            border-radius: 20px; margin-bottom: 7px;
+        }
+        #taraTooltip .tp-name {
+            font-size: 13px; font-weight: 700;
+            color: #f1f5f9; margin-bottom: 6px; line-height: 1.35;
+        }
+        #taraTooltip .tp-desc {
+            font-size: 11px; color: #94a3b8;
+            line-height: 1.55; margin-bottom: 6px;
+        }
+        #taraTooltip .tp-badges {
+            display: flex; gap: 5px; flex-wrap: wrap;
+        }
+        #taraTooltip .tp-badge {
+            font-size: 10px; font-weight: 700;
+            padding: 2px 9px; border-radius: 20px;
+        }
+        #taraTooltip .tp-hint {
+            margin-top: 8px; font-size: 10px;
+            color: #475569; border-top: 1px solid #1e293b;
+            padding-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- TARA TOOLTIP -->
+<div id="taraTooltip"></div>
+
+<!-- HEADER -->
+<header class="tara-header" style="position:relative;">
+    <div class="header-brand">
+        <div class="header-title" style="font-size:12px;letter-spacing:-0.2px;">Automotive Telematics Threat Analysis &amp; Risk Assessment</div>
+            <div class="header-sub"></div>
+    </div>
+    <div class="header-actions">
+        <button class="hbtn hbtn-ghost" onclick="openDB('asset')">🗂 Assets</button>
+        <button class="hbtn hbtn-ghost" onclick="openDB('threat')">⚠️ Threats</button>
+        <button class="hbtn hbtn-ghost" onclick="openDB('mitigation')">🛡 Mitigations</button>
+        <div class="hdivider"></div>
+
+        <button class="hbtn hbtn-green" onclick="exportToExcel()">⬇ Export</button>
+        <button class="hbtn hbtn-blue" onclick="addRow()">＋ New Entry</button>
+        <div class="hdivider"></div>
+        <button class="hbtn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+    </div>
+    <div class="header-accent"></div>
+</header>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+    <div class="stat-card">
+        <div class="stat-icon si-blue">🗂</div>
+        <div>
+            <div class="stat-val" id="stat-assets">35</div>
+            <div class="stat-lbl">Assets</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon si-rose">⚠️</div>
+        <div>
+            <div class="stat-val" id="stat-threats">21</div>
+            <div class="stat-lbl">Threats</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon si-green">🛡</div>
+        <div>
+            <div class="stat-val" id="stat-mits">21</div>
+            <div class="stat-lbl">Mitigations</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon si-amber">📋</div>
+        <div>
+            <div class="stat-val" id="stat-rows">0</div>
+            <div class="stat-lbl">Registry Entries</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- MAIN TABLE -->
+<div class="table-wrapper">
+    <div class="table-toolbar">
+        <div class="table-toolbar-title">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:linear-gradient(135deg,#3b82f6,#6366f1);border-radius:6px;font-size:12px;">📊</span>
+            TARA Registry Entries
+        </div>
+        <div style="display:flex;gap:6px;">
+            <button class="hbtn hbtn-blue" style="padding:5px 12px;font-size:11px;" onclick="addRow()">＋ Add Row</button>
+            <button class="hbtn hbtn-ghost" style="padding:5px 12px;font-size:11px;background:rgba(99,102,241,0.12);color:var(--accent2);border:1px solid rgba(99,102,241,0.3);" onclick="openHistory()">🕒 History</button>
+        </div>
+    </div>
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <label>Filter:</label>
+        <select class="filter-select" id="filter-risk" onchange="applyFilters()">
+            <option value="">All Risk Levels</option>
+            <option value="CRITICAL">🔴 Critical</option>
+            <option value="HIGH">🟠 High</option>
+            <option value="MEDIUM">🟡 Medium</option>
+            <option value="LOW">🟢 Low</option>
+        </select>
+        <select class="filter-select" id="filter-vector" onchange="applyFilters()">
+            <option value="">All Vectors</option>
+            <option value="Remote">Remote</option>
+            <option value="Local">Local</option>
+            <option value="Physical">Physical</option>
+        </select>
+        <select class="filter-select" id="filter-prop" onchange="applyFilters()">
+            <option value="">All Properties</option>
+            <option value="Integrity">Integrity</option>
+            <option value="Confidentiality">Confidentiality</option>
+            <option value="Availability">Availability</option>
+            <option value="Authenticity">Authenticity</option>
+            <option value="Authorization">Authorization</option>
+        </select>
+        <input class="filter-search" id="filter-search" placeholder="🔍 Search rows..." oninput="applyFilters()">
+        <button class="filter-clear" onclick="clearFilters()">✕ Clear filters</button>
+        <span style="margin-left:auto;font-size:11px;color:var(--text3);font-weight:600;" id="filter-count"></span>
+    </div>
+    <div class="table-scroll">
+    <table class="tara-table">
+        <thead>
+            <tr>
+                <th style="width:110px">Asset ID</th>
+                <th style="min-width:180px">Asset · Damage Scenario</th>
+                <th style="width:130px">Security Property</th>
+                <th style="width:110px">Threat ID</th>
+                <th style="min-width:180px">Threat · Description</th>
+                <th style="width:110px">Attack Vector</th>
+                <th style="width:130px">Impact</th>
+                <th style="width:130px">Feasibility</th>
+                <th style="width:80px">Score</th>
+                <th style="width:110px">Risk Level</th>
+                <th style="width:120px">Mitigation ID</th>
+                <th style="min-width:180px">Mitigation Strategy</th>
+                <th style="min-width:140px" title="Free-text notes per entry — saved in session &amp; exported to Excel">Notes 📝</th>
+                <th style="width:44px"></th>
+            </tr>
+        </thead>
+        <tbody id="taraBody"></tbody>
+    </table>
+    </div>
+</div>
+
+<!-- DB MANAGER PANEL -->
+<div class="db-overlay" id="dbOverlay" onclick="overlayClick(event)">
+  <div class="db-panel" id="dbPanel">
+    <div class="db-panel-header d-flex justify-content-between align-items-center">
+      <div>
+        <h5 id="panelTitle">Database Manager</h5>
+        <small style="opacity:.5;font-size:11px;font-weight:500;">Add · Edit · Delete — changes apply instantly</small>
+      </div>
+      <button class="hbtn hbtn-ghost" style="padding:5px 12px;" onclick="closeDB()">✕ Close</button>
+    </div>
+    <div class="db-tabs">
+      <button class="db-tab" id="tab-asset"      onclick="switchTab('asset')">🗂 Assets</button>
+      <button class="db-tab" id="tab-threat"     onclick="switchTab('threat')">⚠️ Threats</button>
+      <button class="db-tab" id="tab-mitigation" onclick="switchTab('mitigation')">🛡 Mitigations</button>
+    </div>
+    <div class="db-panel-body">
+
+      <!-- ASSET SECTION -->
+      <div id="sec-asset">
+        <div class="add-form">
+          <div class="add-form-title">➕ Add New Asset</div>
+          <div class="row g-2">
+            <div class="col-3">
+              <label class="form-label">Asset ID *</label>
+              <input id="a-id" class="form-control form-control-sm" placeholder="e.g. T36" autocomplete="off">
+            </div>
+            <div class="col-9">
+              <label class="form-label">Asset Name *</label>
+              <input id="a-name" class="form-control form-control-sm" placeholder="e.g. Vehicle Gateway Module" autocomplete="off">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Damage Scenario *</label>
+              <textarea id="a-scenario" class="form-control form-control-sm" placeholder="What could go wrong if this asset is compromised?" autocomplete="off"></textarea>
+            </div>
+            <div class="col-12 d-flex gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addAsset()">Add Asset</button>
+              <button class="btn btn-outline-secondary btn-sm" onclick="clearForm('asset')">Clear</button>
+            </div>
+          </div>
+        </div>
+        <input class="search-box" id="search-asset" placeholder="🔍  Search assets..." oninput="renderAssets()">
+        <div id="asset-count" class="rec-count"></div>
+        <div id="asset-list"></div>
+      </div>
+
+      <!-- THREAT SECTION -->
+      <div id="sec-threat" style="display:none">
+        <div class="add-form">
+          <div class="add-form-title">➕ Add New Threat</div>
+          <div class="row g-2">
+            <div class="col-3">
+              <label class="form-label">Threat ID *</label>
+              <input id="t-id" class="form-control form-control-sm" placeholder="e.g. T022" autocomplete="off">
+            </div>
+            <div class="col-9">
+              <label class="form-label">Threat Name *</label>
+              <input id="t-name" class="form-control form-control-sm" placeholder="e.g. Bluetooth Hijack" autocomplete="off">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description *</label>
+              <textarea id="t-desc" class="form-control form-control-sm" placeholder="Describe how this threat works..." autocomplete="off"></textarea>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Security Property *</label>
+              <select id="t-prop" class="form-select form-select-sm">
+                <option value="">-- Select --</option>
+                <option>Integrity</option><option>Confidentiality</option>
+                <option>Availability</option><option>Authenticity</option><option>Authorization</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Attack Vector *</label>
+              <select id="t-vector" class="form-select form-select-sm">
+                <option value="">-- Select --</option>
+                <option>Remote</option><option>Local</option><option>Physical</option>
+              </select>
+            </div>
+            <div class="col-12 d-flex gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addThreat()">Add Threat</button>
+              <button class="btn btn-outline-secondary btn-sm" onclick="clearForm('threat')">Clear</button>
+            </div>
+          </div>
+        </div>
+        <input class="search-box" id="search-threat" placeholder="🔍  Search threats..." oninput="renderThreats()">
+        <div id="threat-count" class="rec-count"></div>
+        <div id="threat-list"></div>
+      </div>
+
+      <!-- MITIGATION SECTION -->
+      <div id="sec-mitigation" style="display:none">
+        <div class="add-form">
+          <div class="add-form-title">➕ Add New Mitigation</div>
+          <div class="row g-2">
+            <div class="col-3">
+              <label class="form-label">Mitigation ID *</label>
+              <input id="m-id" class="form-control form-control-sm" placeholder="e.g. M022" autocomplete="off">
+            </div>
+            <div class="col-9">
+              <label class="form-label">Strategy *</label>
+              <textarea id="m-strat" class="form-control form-control-sm" placeholder="Describe the mitigation strategy..." autocomplete="off"></textarea>
+            </div>
+            <div class="col-12 d-flex gap-2">
+              <button class="btn btn-primary btn-sm" onclick="addMitigation()">Add Mitigation</button>
+              <button class="btn btn-outline-secondary btn-sm" onclick="clearForm('mitigation')">Clear</button>
+            </div>
+          </div>
+        </div>
+        <input class="search-box" id="search-mitigation" placeholder="🔍  Search mitigations..." oninput="renderMitigations()">
+        <div id="mitigation-count" class="rec-count"></div>
+        <div id="mitigation-list"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+let assets = [
+    {id:"T01",name:"Telematics Control Unit (TCU)",scenario:"Unauthorized remote control of vehicle functions"},
+    {id:"T02",name:"Cellular Communication Module",scenario:"Data interception or manipulation over LTE/5G"},
+    {id:"T03",name:"GPS Module",scenario:"GPS spoofing causing incorrect tracking/navigation"},
+    {id:"T04",name:"Backend Cloud Server",scenario:"Data breach or large-scale service disruption"},
+    {id:"T05",name:"Vehicle API Gateway",scenario:"Unauthorized API access leading to command execution"},
+    {id:"T06",name:"Mobile Application",scenario:"Compromised app sending unauthorized commands"},
+    {id:"T07",name:"Authentication Server",scenario:"Account takeover due to weak authentication"},
+    {id:"T08",name:"OTA Update System",scenario:"Malicious firmware update deployment"},
+    {id:"T09",name:"Vehicle Data Storage",scenario:"Leakage of sensitive vehicle/user data"},
+    {id:"T10",name:"CAN Gateway Interface",scenario:"Injection of malicious CAN messages"},
+    {id:"T11",name:"Cryptographic Keys",scenario:"Key compromise leading to loss of secure communication"},
+    {id:"T12",name:"Remote Diagnostic Interface",scenario:"Unauthorized remote diagnostics/control"},
+    {id:"T13",name:"TCU Firmware",scenario:"Persistent malware or backdoor installation"},
+    {id:"T14",name:"Cloud Communication Channel",scenario:"Man-in-the-middle (MITM) attack"},
+    {id:"T15",name:"Logging & Monitoring System",scenario:"Failure to detect or respond to attacks"},
+    {id:"T16",name:"Vehicle Identity (VIN Mapping)",scenario:"Identity spoofing or vehicle impersonation"},
+    {id:"T17",name:"Session Management System",scenario:"Session hijacking leading to unauthorized access"},
+    {id:"T18",name:"Token Management (JWT/OAuth)",scenario:"Token theft leading to API abuse"},
+    {id:"T19",name:"Firewall / Network Security Gateway",scenario:"Misconfiguration allowing unauthorized traffic"},
+    {id:"T20",name:"Intrusion Detection System (IDS)",scenario:"Failure to detect ongoing cyber attacks"},
+    {id:"T21",name:"Data Encryption Mechanism",scenario:"Weak encryption exposing sensitive data"},
+    {id:"T22",name:"Secure Boot Mechanism",scenario:"Bypass allowing unauthorized firmware execution"},
+    {id:"T23",name:"Hardware Security Module (HSM)",scenario:"Compromise of secure key storage"},
+    {id:"T24",name:"Vehicle-to-Cloud Communication Protocol",scenario:"Protocol exploitation or message tampering"},
+    {id:"T25",name:"Vehicle-to-Mobile Communication",scenario:"Unauthorized pairing or command injection"},
+    {id:"T26",name:"Bluetooth/WiFi Interface",scenario:"Local wireless attack leading to system compromise"},
+    {id:"T27",name:"SIM/eSIM Module",scenario:"SIM cloning or unauthorized network access"},
+    {id:"T28",name:"Firmware Update Validation",scenario:"Lack of signature validation allowing malicious updates"},
+    {id:"T29",name:"Access Control Mechanism",scenario:"Privilege escalation within system"},
+    {id:"T30",name:"Data Backup System",scenario:"Data loss or corruption affecting operations"},
+    {id:"T31",name:"Rate Limiting Mechanism",scenario:"API abuse leading to denial of service"},
+    {id:"T32",name:"Command Authorization Logic",scenario:"Execution of unauthorized vehicle commands"},
+    {id:"T33",name:"Time Synchronization System",scenario:"Replay attacks due to incorrect timestamps"},
+    {id:"T34",name:"Event Logging Storage",scenario:"Tampering with logs to hide attacks"},
+    {id:"T35",name:"Third-Party Integrations (APIs)",scenario:"Supply chain attack via external services"},
+    {id:"T36",name:"MQTT/AMQP Message Broker",scenario:"Message injection or topic hijacking causing false telemetry ingestion"},
+    {id:"T37",name:"TCU Real-Time Operating System (RTOS)",scenario:"Kernel exploit enabling arbitrary code execution in safety-critical context"},
+    {id:"T38",name:"eMMC / NAND Flash Storage",scenario:"Physical chip-off attack to extract firmware or credentials"},
+    {id:"T39",name:"Secure Element (SE)",scenario:"Fault injection to extract provisioned root keys from SE"},
+    {id:"T40",name:"Public Key Infrastructure (PKI)",scenario:"Rogue CA certificate used to sign malicious OTA packages"},
+    {id:"T41",name:"Device Certificate Store",scenario:"Certificate theft to impersonate legitimate TCU to backend"},
+    {id:"T42",name:"APN / Network Access Profile",scenario:"APN credential exposure granting access to private OEM network"},
+    {id:"T43",name:"Vehicle CAN Bus (HS-CAN)",scenario:"Unauthorized CAN message injection causing unintended actuation"},
+    {id:"T44",name:"LIN Bus Interface",scenario:"LIN slave node spoofing to control body electronics"},
+    {id:"T45",name:"MOST Bus / Infotainment Bus",scenario:"Exploitation of MOST ring to access TCU through IVI bridge"},
+    {id:"T46",name:"Ethernet Switch (Automotive)",scenario:"MAC spoofing within in-vehicle Ethernet to redirect diagnostic traffic"},
+    {id:"T47",name:"DoIP Stack",scenario:"Malformed DoIP routing activation triggering buffer overflow in stack"},
+    {id:"T48",name:"UDS/ISO 14229 Stack",scenario:"Malformed UDS services causing stack overflow or memory corruption"},
+    {id:"T49",name:"SOTA (Software Over-the-Air) Client",scenario:"Delta-patch manipulation leading to incomplete/corrupt firmware install"},
+    {id:"T50",name:"FOTA (Firmware Over-the-Air) Server",scenario:"Rogue FOTA server delivering malicious firmware to fleet"},
+    {id:"T51",name:"Remote Key Fob / PKE System",scenario:"Key fob relay attack enabling passive entry without physical key"},
+    {id:"T52",name:"eCall / ERA-GLONASS Module",scenario:"Spoofed eCall triggering unnecessary emergency response or DoS"},
+    {id:"T53",name:"Telematics SDK / Library",scenario:"Vulnerable third-party SDK enabling RCE within TCU application layer"},
+    {id:"T54",name:"Cloud Identity Provider (IdP)",scenario:"OAuth token forgery granting unauthorized fleet management access"},
+    {id:"T55",name:"Data Lake / Analytics Platform",scenario:"Exfiltration of aggregated driving behavior PII from cloud analytics"},
+    {id:"T56",name:"V2X DSRC / C-V2X Radio",scenario:"Replay of V2X safety messages to create false hazard perceptions"},
+    {id:"T57",name:"OBD-II Port",scenario:"Unauthorized OBD-II dongle installing persistent CAN bus sniffer"},
+    {id:"T58",name:"In-Vehicle Infotainment (IVI) System",scenario:"IVI compromise used as pivot to reach TCU via internal bus"},
+    {id:"T59",name:"Fleet Management Portal",scenario:"Credential stuffing attack granting access to entire managed fleet"},
+    {id:"T60",name:"GNSS Receiver Firmware",scenario:"Exploit of GNSS firmware vulnerability to deliver crafted NMEA data"},
+    {id:"T61",name:"Privacy Consent Management Module",scenario:"Bypass of consent flags to enable covert location tracking"},
+    {id:"T62",name:"Remote Vehicle Immobilizer",scenario:"Unauthorized immobilizer activation causing dangerous road stoppage"},
+    {id:"T63",name:"Geofencing Engine",scenario:"Geofence rule tampering to disable theft alerts in specific zones"},
+    {id:"T64",name:"Predictive Maintenance Data Store",scenario:"Manipulation of maintenance data to mask safety-critical wear indicators"},
+    {id:"T65",name:"TCU Power Management Unit",scenario:"Voltage glitch attack on PMU to cause controlled TCU resets"},
+    {id:"T66",name:"Wireless Diagnostics Interface (Wi-Fi)",scenario:"Rogue Wi-Fi AP used to intercept wireless diagnostic sessions"},
+    {id:"T67",name:"Audit Trail / SIEM System",scenario:"Log tampering to erase evidence of prior intrusion activity"},
+    {id:"T68",name:"Cross-Domain Gateway",scenario:"Exploitation of gateway trust boundary to escalate from IVI to safety domain"},
+    {id:"T69",name:"TLS/DTLS Stack",scenario:"Downgrade attack forcing use of deprecated cipher suite (e.g., RC4)"},
+    {id:"T70",name:"Secure Debug Interface",scenario:"Unlock of secure JTAG interface using leaked or brute-forced debug token"},
+    {id:"T71",name:"Vehicle Shadow / Digital Twin",scenario:"Manipulation of cloud digital twin to mirror false vehicle state"},
+    {id:"T72",name:"Fleet Telematics Agent",scenario:"Agent process exploit enabling lateral movement across fleet backend"},
+    {id:"T73",name:"Roaming / Steering Profile",scenario:"Manipulation of SIM roaming profile to force connection to rogue network"},
+    {id:"T74",name:"Software Bill of Materials (SBOM)",scenario:"SBOM poisoning to conceal known-vulnerable component versions"},
+    {id:"T75",name:"Cryptographic Random Number Generator",scenario:"RNG seed compromise leading to predictable key generation in TCU"}
+];
+
+let threats = [
+    {id:"T001",name:"Malicious OTA Update",desc:"Attacker bypasses code-signing to push rogue firmware via Over-the-Air (OTA) updates to modify vehicle behavior.",prop:"Integrity",vector:"Remote"},
+    {id:"T002",name:"GNSS/GPS Spoofing",desc:"Broadcasting fake satellite signals to trick the vehicle into reporting an incorrect location, affecting navigation and theft recovery.",prop:"Integrity",vector:"Local"},
+    {id:"T003",name:"Telematics-to-CAN Pivot",desc:"Compromising the TCU to inject malicious frames into the CAN bus, potentially controlling steering, braking, or powertrain.",prop:"Authenticity",vector:"Remote"},
+    {id:"T004",name:"Cellular MITM",desc:"Using a Rogue Base Station (IMSI Catcher) to intercept or modify data between the TCU and the OEM Backend.",prop:"Confidentiality",vector:"Remote"},
+    {id:"T005",name:"Remote Command Replay",desc:"Capturing and replaying authorized commands (e.g., \"Unlock Doors\") sent via the mobile app to gain unauthorized vehicle access.",prop:"Authenticity",vector:"Remote"},
+    {id:"T006",name:"eCall Service DoS",desc:"Flooding the cellular module or backend interface to prevent the emergency call system from functioning during a crash.",prop:"Availability",vector:"Remote"},
+    {id:"T007",name:"HSM Key Extraction",desc:"Physically extracting cryptographic keys from the TCU's Hardware Security Module using side-channel attacks or glitching.",prop:"Confidentiality",vector:"Physical"},
+    {id:"T008",name:"Backend API Abuse",desc:"Exploiting vulnerabilities in the OEM cloud API to track, unlock, or control an entire fleet of vehicles simultaneously.",prop:"Authorization",vector:"Remote"},
+    {id:"T009",name:"Diagnostic Session Hijack",desc:"Unauthorized entry into a Unified Diagnostic Service (UDS) session via the TCU to bypass the vehicle immobilizer.",prop:"Authenticity",vector:"Remote"},
+    {id:"T010",name:"V2X Message Forgery",desc:"Injecting false Vehicle-to-Everything (V2X) messages to trigger emergency braking or traffic maneuvers in nearby vehicles.",prop:"Authenticity",vector:"Local"},
+    {id:"T011",name:"Binary SMS Injection",desc:"Sending specially crafted SMS messages to the TCU's MSISDN to trigger hidden diagnostic functions or system resets.",prop:"Authenticity",vector:"Remote"},
+    {id:"T012",name:"BT/Wi-Fi Lateral Movement",desc:"Exploiting vulnerabilities in the TCU's local wireless interfaces to gain a shell in the TCU's Operating System (Linux/QNX).",prop:"Authorization",vector:"Local"},
+    {id:"T013",name:"Firmware Rollback",desc:"Forcing the TCU to \"downgrade\" to a previous firmware version that has known, unpatched security vulnerabilities.",prop:"Integrity",vector:"Remote"},
+    {id:"T014",name:"Secure Boot Bypass",desc:"Using hardware fault injection (voltage glitching) to bypass signature verification during the TCU's boot process.",prop:"Integrity",vector:"Physical"},
+    {id:"T015",name:"TCU OS Privilege Escalation",desc:"An attacker with limited access (e.g., via infotainment) exploits the TCU kernel to gain root privileges.",prop:"Authorization",vector:"Local"},
+    {id:"T016",name:"SIM/eSIM Cloning",desc:"Physically or digitally cloning the vehicle's eSIM to steal the cellular identity and access the OEM's private APN.",prop:"Authenticity",vector:"Physical"},
+    {id:"T017",name:"UART/JTAG Debug Exposure",desc:"Gaining root console access via physical debug pins left active on the TCU production hardware.",prop:"Authorization",vector:"Physical"},
+    {id:"T018",name:"DoIP Flooding",desc:"Overwhelming the Diagnostic over IP (DoIP) interface to cause a denial of service on the vehicle's internal Ethernet network.",prop:"Availability",vector:"Local"},
+    {id:"T019",name:"Sensor Data Falsification",desc:"Modifying telemetry data (mileage, speed, fuel) sent to the backend for the purpose of insurance or warranty fraud.",prop:"Integrity",vector:"Local"},
+    {id:"T020",name:"Supply Chain Backdoor",desc:"A compromise in a third-party library (e.g., a cellular stack or TLS library) used within the TCU firmware.",prop:"Integrity",vector:"Remote"},
+    {id:"T021",name:"RAM Credential Scavenging",desc:"Extracting API tokens or TLS session keys from the TCU's volatile memory after a system crash or via a cold-boot attack.",prop:"Confidentiality",vector:"Physical"},
+    {id:"T022",name:"Cellular Jamming",desc:"Using localized RF jamming to prevent the vehicle from communicating with the cloud or reporting its stolen status.",prop:"Availability",vector:"Local"},
+    {id:"T023",name:"Improper Decommissioning",desc:"Failure to wipe PII (call logs, home address, driving history) from the TCU when a vehicle is sold or scrapped.",prop:"Confidentiality",vector:"Physical"},
+    {id:"T024",name:"Side-Channel Key Discovery",desc:"Observing power consumption (SPA/DPA) during cryptographic operations to discover the TCU's private keys.",prop:"Confidentiality",vector:"Physical"},
+    {id:"T025",name:"USB/Media Bridge Attack",desc:"Using a malicious USB device connected to the vehicle to exploit the bridge between the infotainment and the TCU.",prop:"Integrity",vector:"Local"},
+    {id:"T026",name:"MQTT Topic Injection",desc:"Publishing malformed or unauthorized MQTT messages to a broker topic to inject false telemetry data into the fleet management backend.",prop:"Integrity",vector:"Remote"},
+    {id:"T027",name:"Rogue FOTA Server",desc:"An attacker who has compromised DNS or BGP routes traffic to a rogue FOTA server that distributes trojanized firmware to a vehicle fleet.",prop:"Integrity",vector:"Remote"},
+    {id:"T028",name:"Delta-Patch Integrity Attack",desc:"Manipulating the binary differential (delta) patch during SOTA to introduce hidden malicious changes that pass a checksum-only validation.",prop:"Integrity",vector:"Remote"},
+    {id:"T029",name:"PKI Root CA Compromise",desc:"Compromising the OEM's root Certificate Authority to issue fraudulent device certificates trusted by all TCUs in the field.",prop:"Authenticity",vector:"Remote"},
+    {id:"T030",name:"Certificate Pinning Bypass",desc:"Exploiting a TCU application update to remove hardcoded certificate pins, enabling future MITM attacks without detection.",prop:"Authenticity",vector:"Remote"},
+    {id:"T031",name:"Key Fob Relay Attack",desc:"Using two-device relay hardware to amplify the PKE signal across a building, tricking the vehicle into granting passive entry.",prop:"Authenticity",vector:"Physical"},
+    {id:"T032",name:"CAN Bus Injection via OBD-II",desc:"Plugging a malicious aftermarket OBD-II dongle that continuously broadcasts high-priority CAN frames to override legitimate ECU messages.",prop:"Authenticity",vector:"Physical"},
+    {id:"T033",name:"LIN Bus Node Spoofing",desc:"Injecting crafted LIN frames to impersonate a legitimate LIN slave (e.g., seat module) and control body domain actuators without authorization.",prop:"Authenticity",vector:"Physical"},
+    {id:"T034",name:"In-Vehicle Ethernet MAC Spoofing",desc:"Impersonating the MAC address of a trusted ECU on the automotive Ethernet backbone to intercept or inject diagnostic traffic.",prop:"Authenticity",vector:"Local"},
+    {id:"T035",name:"DoIP Buffer Overflow",desc:"Sending a crafted DoIP routing activation request with an oversized payload to trigger a buffer overflow in the vehicle's DoIP stack.",prop:"Integrity",vector:"Local"},
+    {id:"T036",name:"UDS WriteMemoryByAddress Exploit",desc:"Using an unlocked UDS session to write attacker-controlled data to arbitrary ECU memory addresses, corrupting calibration data.",prop:"Integrity",vector:"Local"},
+    {id:"T037",name:"IVI-to-TCU Trust Escalation",desc:"Exploiting the implicit trust between the IVI head unit and TCU on a shared internal bus to issue privileged TCU commands without authentication.",prop:"Authorization",vector:"Local"},
+    {id:"T038",name:"Fleet Portal Credential Stuffing",desc:"Automating login attempts on the fleet management web portal using credentials from unrelated public data breaches to compromise fleet accounts.",prop:"Authorization",vector:"Remote"},
+    {id:"T039",name:"OAuth Token Forgery",desc:"Exploiting a weak JWT signing algorithm (e.g., \"alg:none\" or RS256-to-HS256 confusion) in the OEM's cloud IdP to forge valid fleet access tokens.",prop:"Authorization",vector:"Remote"},
+    {id:"T040",name:"Cloud PII Exfiltration",desc:"Exploiting a misconfigured S3 bucket or insecure API endpoint to download aggregated driving behavior and location PII for thousands of users.",prop:"Confidentiality",vector:"Remote"},
+    {id:"T041",name:"Digital Twin State Manipulation",desc:"Modifying the cloud-side vehicle digital twin (shadow) to reflect a false vehicle state, causing incorrect remote commands to be issued.",prop:"Integrity",vector:"Remote"},
+    {id:"T042",name:"eMMC Chip-Off Extraction",desc:"Physically desoldering the TCU's eMMC flash chip and reading it with a universal programmer to extract firmware, keys, and user data.",prop:"Confidentiality",vector:"Physical"},
+    {id:"T043",name:"Secure Element Glitching",desc:"Performing voltage or clock glitching on the Secure Element to skip the authentication check and extract provisioned root keys.",prop:"Confidentiality",vector:"Physical"},
+    {id:"T044",name:"RNG Seed Compromise",desc:"Exploiting a weak or predictable random number generator seed at first boot to make all subsequently generated cryptographic keys predictable.",prop:"Confidentiality",vector:"Local"},
+    {id:"T045",name:"TLS Downgrade Attack",desc:"Forcing a TLS handshake to negotiate a deprecated protocol version (TLS 1.0) or weak cipher suite by manipulating the ClientHello message.",prop:"Confidentiality",vector:"Remote"},
+    {id:"T046",name:"Privacy Consent Bypass",desc:"Exploiting a race condition or API flaw in the consent management module to enable location tracking without valid user consent.",prop:"Confidentiality",vector:"Remote"},
+    {id:"T047",name:"Geofence Tampering",desc:"Sending authenticated but unauthorized API calls to the fleet management platform to delete or modify geofence boundaries, disabling theft alerts.",prop:"Integrity",vector:"Remote"},
+    {id:"T048",name:"Remote Immobilizer Abuse",desc:"Exploiting weakly authenticated remote immobilizer API to stop a target vehicle's engine while it is in motion on a public road.",prop:"Availability",vector:"Remote"},
+    {id:"T049",name:"GNSS Firmware Exploit",desc:"Exploiting a buffer overflow in the GNSS receiver's NMEA parsing firmware to achieve code execution within the GNSS subsystem.",prop:"Integrity",vector:"Local"},
+    {id:"T050",name:"Predictive Maintenance Data Poisoning",desc:"Injecting false sensor readings into the maintenance data store to mask critical component wear, delaying safety-critical maintenance alerts.",prop:"Integrity",vector:"Remote"},
+    {id:"T051",name:"Roaming Profile Manipulation",desc:"Tampering with the eSIM's steering-of-roaming profile via a rogue SMS to force the vehicle to connect to an attacker-controlled network.",prop:"Authenticity",vector:"Remote"},
+    {id:"T052",name:"Insecure Direct Object Reference (IDOR) in Fleet API",desc:"Incrementing or fuzzing vehicle ID parameters in fleet API calls to access telemetry and control endpoints belonging to other users' vehicles.",prop:"Authorization",vector:"Remote"},
+    {id:"T053",name:"Telematics SDK RCE",desc:"Exploiting a memory corruption vulnerability in a third-party telematics SDK to achieve remote code execution within the TCU application layer.",prop:"Integrity",vector:"Remote"},
+    {id:"T054",name:"SBOM Poisoning",desc:"Manipulating the published Software Bill of Materials to conceal known-vulnerable component versions, preventing automated vulnerability scanning from flagging them.",prop:"Integrity",vector:"Remote"},
+    {id:"T055",name:"Cryptographic Agility Downgrade",desc:"Exploiting weak negotiation logic to force a TCU to use a deprecated algorithm (MD5/SHA-1) for firmware verification or data integrity checks.",prop:"Integrity",vector:"Remote"},
+    {id:"T056",name:"Fleet Management Agent RCE",desc:"Exploiting a command injection vulnerability in the fleet telematics agent to execute arbitrary commands on the backend server hosting the agent.",prop:"Authorization",vector:"Remote"},
+    {id:"T057",name:"PMU Voltage Glitch Reset",desc:"Repeatedly glitching the TCU's power management unit to force controlled resets, enabling timing attacks during the secure boot window.",prop:"Availability",vector:"Physical"},
+    {id:"T058",name:"Wireless Diagnostic Session Interception",desc:"Setting up a rogue Wi-Fi access point matching the vehicle's expected SSID to intercept wireless diagnostic sessions initiated by a technician.",prop:"Confidentiality",vector:"Local"},
+    {id:"T059",name:"Cross-Domain Gateway Exploit",desc:"Exploiting a vulnerability in the firewall or gateway separating the IVI domain from the safety-critical TCU domain to breach the trust boundary.",prop:"Authorization",vector:"Local"},
+    {id:"T060",name:"Audit Log Deletion",desc:"Using an authenticated but unauthorized privileged API call to delete cloud-side audit logs, destroying evidence of a prior data breach.",prop:"Integrity",vector:"Remote"},
+    {id:"T061",name:"MOST Bus Ring Exploitation",desc:"Injecting crafted MOST messages via a compromised IVI unit to reach TCU-connected applications bridged over the MOST optical ring.",prop:"Authenticity",vector:"Local"},
+    {id:"T062",name:"APN Credential Harvesting",desc:"Extracting the OEM-proprietary APN username and password stored in plain text in the TCU filesystem to access the OEM's private network.",prop:"Confidentiality",vector:"Physical"},
+    {id:"T063",name:"Predictive Remote Exploitation",desc:"Using vehicle telemetry patterns (known maintenance windows, low-activity periods) to predict optimal attack timing for undetected exploitation.",prop:"Integrity",vector:"Remote"},
+    {id:"T064",name:"V2X Replay Attack",desc:"Capturing legitimate V2X safety messages (e.g., hazard warnings) and replaying them outside their valid time window to create false road hazard perceptions.",prop:"Authenticity",vector:"Local"},
+    {id:"T065",name:"Secure Debug Token Brute Force",desc:"Brute-forcing the debug authentication token used to unlock the JTAG/SWD interface on a production TCU to gain privileged hardware access.",prop:"Authorization",vector:"Physical"}
+];
+
+let mitigations = [
+    {id:"M001",strat:"Implement Secure Boot and a Hardware Security Module (HSM) to verify RSA/ECDSA digital signatures before any firmware execution or OTA update."},
+    {id:"M002",strat:"Utilize Multi-constellation GNSS and sensor fusion (comparing GPS data with IMU/Wheel speed) to detect and flag positioning anomalies."},
+    {id:"M003",strat:"Deploy a Secure Gateway with an Intrusion Detection System (IDS) and implement SecOC (Secure Onboard Communication) to authenticate CAN frames."},
+    {id:"M004",strat:"Enforce Mutual TLS (mTLS) with certificate pinning for all TCU-to-Backend communications to prevent unauthorized intercept platforms."},
+    {id:"M005",strat:"Implement Anti-Replay Protection using monotonically increasing counters and cryptographic nonces for all remote command payloads."},
+    {id:"M006",strat:"Configure Rate Limiting and Quality of Service (QoS) priorities on the cellular stack to ensure eCall traffic is prioritized over non-critical data."},
+    {id:"M007",strat:"Use HSMs with Active Shielding and environmental sensors (voltage/temp) to trigger a \"Zeroize\" command if physical tampering or glitching is detected."},
+    {id:"M008",strat:"Implement OAuth 2.0 with Fine-Grained Scoping and strict API rate limiting/IP whitelisting at the OEM Cloud ingress."},
+    {id:"M009",strat:"Enforce UDS Security Access (Seed/Key) using Level 3+ authentication and restrict high-privilege diagnostic sessions to physical OBD-II access only."},
+    {id:"M010",strat:"Use V2X Public Key Infrastructure (PKI) to sign all messages and implement plausibility checks against vehicle physics and sensor data."},
+    {id:"M011",strat:"Disable non-essential SMS processing; for essential SMS, implement a Whitelist of authorized MSISDNs and cryptographically sign SMS payloads."},
+    {id:"M012",strat:"Implement Network Segmentation between wireless drivers and the core OS; use an Application Sandbox to isolate Bluetooth and Wi-Fi stacks."},
+    {id:"M013",strat:"Implement an Anti-Rollback Counter in the HSM/efuses that prevents the processor from booting any version lower than the current security version."},
+    {id:"M014",strat:"Utilize Hardware Fault Injection (FI) Countermeasures, such as redundant check loops and clock-jittering, during the early boot phase."},
+    {id:"M015",strat:"Use a Microkernel Architecture or Type-1 Hypervisor to isolate the Infotainment (IVI) from the TCU; enforce the Principle of Least Privilege (PoLP)."},
+    {id:"M016",strat:"Utilize eSIM (eUICC) with GSMA-compliant Remote Provisioning and prevent the storage of APN credentials in plain-text filesystem areas."},
+    {id:"M017",strat:"Physically Disable/Blow efuses for JTAG/UART interfaces during the End-of-Line (EoL) manufacturing process to prevent console access."},
+    {id:"M018",strat:"Implement an Ethernet Firewall on the vehicle's internal switch to rate-limit DoIP traffic and block unauthorized MAC/IP addresses."},
+    {id:"M019",strat:"Enable Data Integrity Logging where telemetry data is hashed and signed at the point of origin before being cached for transmission."},
+    {id:"M020",strat:"Conduct Software Composition Analysis (SCA) and static/dynamic analysis (SAST/DAST) on all third-party libraries before integration."},
+    {id:"M021",strat:"Ensure the OS performs Memory Zeroization of buffers containing sensitive keys immediately after use and upon any system crash or reboot."},
+    {id:"M022",strat:"Implement Offline \"Heartbeat\" Logic where the vehicle triggers a local alarm or restricted mode if cellular connectivity is lost for an unexpected duration."},
+    {id:"M023",strat:"Develop a Secure Wipe Function (Factory Reset) that cryptographically erases all user-partition keys and PII stored in the eMMC/Flash."},
+    {id:"M024",strat:"Use Constant-Time Cryptographic Algorithms and hardware accelerators that are specifically hardened against Side-Channel Analysis (SPA/DPA)."},
+    {id:"M025",strat:"Disable USB Auto-Run/Mount features and implement a strict \"Data-Only\" firewall between the USB media interface and the TCU communication bus."},
+    {id:"M026",strat:"Enforce MQTT broker-side authentication (X.509 client certificates) and strict topic-level ACLs so only authorized publishers can write to each telemetry topic."},
+    {id:"M027",strat:"Implement DNS-over-HTTPS and DNSSEC for all FOTA server lookups; pin the FOTA server's IP range at the TCU level to prevent DNS-based redirection."},
+    {id:"M028",strat:"Enforce cryptographic delta-patch verification using a chained hash over both the base firmware version and the applied patch, validated by the HSM before flashing."},
+    {id:"M029",strat:"Operate an offline, air-gapped Root CA with hardware HSM-based signing; enforce strict certificate lifecycle management and immediate CRL publication upon compromise."},
+    {id:"M030",strat:"Embed the expected leaf certificate hash within the TCU application binary and store it in HSM-protected memory, preventing runtime modification of pinned certificates."},
+    {id:"M031",strat:"Implement Ultra-Wideband (UWB) precise ranging for PKE to prevent relay attacks by ensuring the key fob is within a physically verified proximity threshold."},
+    {id:"M032",strat:"Disable all non-essential OBD-II services in production; require an authenticated OEM-signed session token for any OBD-II communication beyond basic emissions data."},
+    {id:"M033",strat:"Implement LIN bus frame authentication using AUTOSAR SecOC with a Message Authentication Code (MAC) appended to each LIN frame from critical slave nodes."},
+    {id:"M034",strat:"Enable 802.1X port-based access control on the automotive Ethernet switch; use static MAC-to-port binding and disable MAC address learning on safety-critical ports."},
+    {id:"M035",strat:"Integrate input validation and length checks (AddressSanitizer/Valgrind in CI) for all DoIP handler routines; apply stack canaries and ASLR in the DoIP stack build."},
+    {id:"M036",strat:"Restrict UDS WriteMemoryByAddress service to specific whitelisted address ranges; require HSM-signed authorization for any write operation outside calibration zones."},
+    {id:"M037",strat:"Enforce hardware-enforced domain separation using an AUTOSAR-compliant Hypervisor or MPU rules, preventing any direct cross-domain memory access or IPC without explicit authorization."},
+    {id:"M038",strat:"Enforce MFA and hardware security keys for all fleet management portal accounts; implement adaptive login rate limiting and automated breach credential detection."},
+    {id:"M039",strat:"Validate JWT signatures using an asymmetric RS256/ES256 key stored in a cloud HSM; reject any token with algorithm \"none\", symmetric HS256, or an unexpected issuer."},
+    {id:"M040",strat:"Apply least-privilege IAM policies to all cloud storage and API resources; enable AWS Macie or equivalent DLP tooling to continuously audit data access patterns for PII exposure."},
+    {id:"M041",strat:"Implement digital twin state-change authorization where any vehicle shadow update requires a dual-signed command: one from the backend service and one from the vehicle's HSM."},
+    {id:"M042",strat:"Apply epoxy potting compound and active anti-tamper mesh over the eMMC chip; use full-disk encryption (AES-256-XTS) with the key stored exclusively in the HSM."},
+    {id:"M043",strat:"Use SE with FIPS 140-3 Level 3 certification; implement environmental attack detection circuits that trigger key zeroization on voltage, temperature, or light anomalies."},
+    {id:"M044",strat:"Source entropy for key generation from a NIST SP 800-90A compliant DRBG seeded by hardware entropy sources (thermal noise, SRAM PUF) at every cold boot."},
+    {id:"M045",strat:"Enforce TLS 1.3 as the minimum protocol version on both TCU and backend; configure strict cipher suite allowlist (AES-GCM, ChaCha20-Poly1305) in both endpoints."},
+    {id:"M046",strat:"Implement a Privacy-by-Design consent check at the API gateway level with cryptographically signed consent receipts; all location data queries must include a valid consent token."},
+    {id:"M047",strat:"Enforce server-side authorization checks (not client-side) for all geofence modification API calls; require MFA-re-authentication for any deletion or boundary change operation."},
+    {id:"M048",strat:"Require HSM-signed, time-limited immobilization tokens with a maximum active duration of 60 seconds; log all immobilizer events to an immutable audit trail for forensic review."},
+    {id:"M049",strat:"Implement fuzzing harnesses (libFuzzer/AFL++) for the GNSS NMEA parsing library in CI/CD; apply stack canaries and memory-safe Rust wrappers around the C parsing code."},
+    {id:"M050",strat:"Apply sensor data anomaly detection at ingestion: flag readings deviating >3 standard deviations from historical baseline as suspected falsification and require re-validation."},
+    {id:"M051",strat:"Implement Binary SMS Firewall on the cellular modem to block all incoming binary SMS; for valid steering use cases, require GSMA SGP.22 authenticated profile update process."},
+    {id:"M052",strat:"Enforce object-level authorization (OWASP BOLA/IDOR controls) in the fleet API by binding every resource to the authenticated user's vehicle entitlement list server-side."},
+    {id:"M053",strat:"Mandate a third-party security audit and fuzzing engagement for all telematics SDKs before integration; enforce memory-safe coding guidelines (bounds checking, RAII) in SDK contracts."},
+    {id:"M054",strat:"Automate SBOM generation using Syft/Cyclone-DX in the build pipeline; cross-reference against NIST NVD and OSS Index on every build to flag known-vulnerable components automatically."},
+    {id:"M055",strat:"Enforce cryptographic algorithm agility via a configurable algorithm policy module; automatically reject MD5/SHA-1 for all integrity-related operations via compile-time enforcement."},
+    {id:"M056",strat:"Deploy the fleet telematics agent as a containerized, read-only rootfs process with seccomp and AppArmor profiles; apply input validation and parameterized queries for all API calls."},
+    {id:"M057",strat:"Implement PMU glitch detection via voltage supervisor ICs and redundant clock monitors; any detected anomaly triggers an HSM-enforced secure reset and increments a tamper counter."},
+    {id:"M058",strat:"Require Wi-Fi diagnostic sessions to use WPA3-Enterprise with EAP-TLS certificate authentication; automatically terminate any session after 15 minutes of inactivity."},
+    {id:"M059",strat:"Implement a hardware-enforced firewall (e.g., Renesas R-Car CAN/Ethernet gateway) between IVI and TCU domains; all cross-domain calls require signed authorization tokens validated by the HSM."},
+    {id:"M060",strat:"Implement WORM (Write-Once-Read-Many) audit log storage in the cloud using AWS CloudTrail Integrity Validation or equivalent; alert on any log gap or deletion API call."},
+    {id:"M061",strat:"Isolate MOST ring traffic from the TCU via a dedicated gateway ECU that validates all incoming MOST control frames against a signed allowlist before forwarding."},
+    {id:"M062",strat:"Store all APN credentials exclusively within the HSM or Secure Element; never expose credentials on the filesystem; rotate APN passwords on every eSIM reprovisioning event."},
+    {id:"M063",strat:"Implement threat-informed detection rules in the cloud SIEM based on attack pattern telemetry; automatically elevate monitoring and require re-authentication for vehicles showing anomalous patterns."},
+    {id:"M064",strat:"Enforce V2X message time-to-live (TTL) validation: reject any V2X message with a generation timestamp older than 5 seconds; cross-validate position plausibility against known road geometry."},
+    {id:"M065",strat:"Implement debug token authentication using asymmetric cryptography (ECDSA P-256); limit token validity to 24 hours, require OEM back-office approval, and log all debug sessions."}
+];
+
+// ── Stats ──
+function updateStats() {
+    document.getElementById('stat-assets').textContent = assets.length;
+    document.getElementById('stat-threats').textContent = threats.length;
+    document.getElementById('stat-mits').textContent = mitigations.length;
+    const rows = document.querySelectorAll('#taraBody tr');
+    document.getElementById('stat-rows').textContent = rows.length;
+    // Risk level breakdown
+    let critical=0, high=0, medium=0, low=0;
+    rows.forEach(row => {
+        const badge = row.querySelector('.risk-badge');
+        if (!badge) return;
+        const lvl = badge.innerText.trim().toUpperCase();
+        if (lvl==='CRITICAL') critical++;
+        else if (lvl==='HIGH') high++;
+        else if (lvl==='MEDIUM') medium++;
+        else if (lvl==='LOW') low++;
+    });
+    document.getElementById('stat-critical').textContent = critical;
+    document.getElementById('stat-high').textContent = high;
+    document.getElementById('stat-medium').textContent = medium;
+    document.getElementById('stat-low').textContent = low;
+}
+
+// ── Toast ──
+function toast(msg, color) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.borderLeftColor = color || '#3b82f6';
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── Panel open/close ──
+let currentTab = 'asset';
+function openDB(type) {
+    document.getElementById('dbOverlay').classList.add('open');
+    switchTab(type || 'asset');
+}
+function closeDB() { document.getElementById('dbOverlay').classList.remove('open'); }
+function overlayClick(e) { if (e.target === document.getElementById('dbOverlay')) closeDB(); }
+
+function switchTab(type) {
+    currentTab = type;
+    ['asset','threat','mitigation'].forEach(t => {
+        document.getElementById('sec-'+t).style.display = t === type ? '' : 'none';
+        document.getElementById('tab-'+t).classList.toggle('active', t === type);
+    });
+    if (type === 'asset') renderAssets();
+    if (type === 'threat') renderThreats();
+    if (type === 'mitigation') renderMitigations();
+}
+
+function renderAssets() {
+    const q = (document.getElementById('search-asset').value || '').toLowerCase();
+    const f = assets.filter(a => (a.id+a.name+a.scenario).toLowerCase().includes(q));
+    document.getElementById('asset-count').textContent = `${f.length} of ${assets.length} assets`;
+    document.getElementById('asset-list').innerHTML = f.map(a => `
+        <div class="db-record" id="ar-${a.id}">
+          <span class="rec-id asset">${a.id}</span>
+          <div class="rec-body">
+            <div class="rec-name">${a.name}</div>
+            <div class="rec-detail">${a.scenario}</div>
+          </div>
+          <div class="rec-actions">
+            <button class="btn-edit" onclick="editAsset('${a.id}')">✏️ Edit</button>
+            <button class="btn-del" onclick="deleteAsset('${a.id}')">🗑</button>
+          </div>
+        </div>`).join('');
+}
+
+function renderThreats() {
+    const q = (document.getElementById('search-threat').value || '').toLowerCase();
+    const f = threats.filter(t => (t.id+t.name+t.desc+t.prop+t.vector).toLowerCase().includes(q));
+    document.getElementById('threat-count').textContent = `${f.length} of ${threats.length} threats`;
+    document.getElementById('threat-list').innerHTML = f.map(t => `
+        <div class="db-record" id="tr-${t.id}">
+          <span class="rec-id threat">${t.id}</span>
+          <div class="rec-body">
+            <div class="rec-name">${t.name}</div>
+            <div class="rec-detail">${t.desc}</div>
+            <div class="rec-chips">
+              <span class="chip chip-${t.prop}">${t.prop}</span>
+              <span class="chip chip-${t.vector}">${t.vector}</span>
+            </div>
+          </div>
+          <div class="rec-actions">
+            <button class="btn-edit" onclick="editThreat('${t.id}')">✏️ Edit</button>
+            <button class="btn-del" onclick="deleteThreat('${t.id}')">🗑</button>
+          </div>
+        </div>`).join('');
+}
+
+function renderMitigations() {
+    const q = (document.getElementById('search-mitigation').value || '').toLowerCase();
+    const f = mitigations.filter(m => (m.id+m.strat).toLowerCase().includes(q));
+    document.getElementById('mitigation-count').textContent = `${f.length} of ${mitigations.length} mitigations`;
+    document.getElementById('mitigation-list').innerHTML = f.map(m => `
+        <div class="db-record" id="mr-${m.id}">
+          <span class="rec-id mit">${m.id}</span>
+          <div class="rec-body">
+            <div class="rec-detail" style="font-size:13px;">${m.strat}</div>
+          </div>
+          <div class="rec-actions">
+            <button class="btn-edit" onclick="editMitigation('${m.id}')">✏️ Edit</button>
+            <button class="btn-del" onclick="deleteMitigation('${m.id}')">🗑</button>
+          </div>
+        </div>`).join('');
+}
+
+// ── ADD ──
+function addAsset() {
+    const id = document.getElementById('a-id').value.trim();
+    const name = document.getElementById('a-name').value.trim();
+    const scenario = document.getElementById('a-scenario').value.trim();
+    if (!id||!name||!scenario) { toast('⚠️ All fields are required.','#f59e0b'); return; }
+    if (assets.find(a=>a.id===id)) { toast('⚠️ Asset ID already exists!','#ef4444'); return; }
+    assets.push({id,name,scenario});
+    clearForm('asset'); renderAssets(); refreshDropdowns(); updateStats();
+    toast('✅ Asset "'+id+'" added!');
+}
+function addThreat() {
+    const id = document.getElementById('t-id').value.trim();
+    const name = document.getElementById('t-name').value.trim();
+    const desc = document.getElementById('t-desc').value.trim();
+    const prop = document.getElementById('t-prop').value;
+    const vector = document.getElementById('t-vector').value;
+    if (!id||!name||!desc||!prop||!vector) { toast('⚠️ All fields are required.','#f59e0b'); return; }
+    if (threats.find(t=>t.id===id)) { toast('⚠️ Threat ID already exists!','#ef4444'); return; }
+    threats.push({id,name,desc,prop,vector});
+    clearForm('threat'); renderThreats(); refreshDropdowns(); updateStats();
+    toast('✅ Threat "'+id+'" added!');
+}
+function addMitigation() {
+    const id = document.getElementById('m-id').value.trim();
+    const strat = document.getElementById('m-strat').value.trim();
+    if (!id||!strat) { toast('⚠️ All fields are required.','#f59e0b'); return; }
+    if (mitigations.find(m=>m.id===id)) { toast('⚠️ Mitigation ID already exists!','#ef4444'); return; }
+    mitigations.push({id,strat});
+    clearForm('mitigation'); renderMitigations(); refreshDropdowns(); updateStats();
+    toast('✅ Mitigation "'+id+'" added!');
+}
+function clearForm(sec) {
+    document.querySelectorAll('#sec-'+sec+' .add-form input, #sec-'+sec+' .add-form textarea, #sec-'+sec+' .add-form select').forEach(el => el.value = '');
+}
+
+// ── EDIT ──
+function editAsset(id) {
+    const a = assets.find(x=>x.id===id);
+    const card = document.getElementById('ar-'+id);
+    card.classList.add('editing');
+    card.querySelector('.rec-body').innerHTML = `
+        <input class="inline-field" id="ea-name-${id}" value="${a.name}" placeholder="Asset Name">
+        <textarea class="inline-field" id="ea-sc-${id}" rows="2">${a.scenario}</textarea>`;
+    card.querySelector('.rec-actions').innerHTML = `
+        <button class="btn btn-sm btn-primary" style="font-size:11px" onclick="saveAsset('${id}')">💾 Save</button>
+        <button class="btn btn-sm btn-outline-secondary" style="font-size:11px" onclick="renderAssets()">Cancel</button>`;
+}
+function saveAsset(id) {
+    const name = document.getElementById('ea-name-'+id).value.trim();
+    const scenario = document.getElementById('ea-sc-'+id).value.trim();
+    if (!name||!scenario) { toast('⚠️ Fields cannot be empty.','#f59e0b'); return; }
+    const a = assets.find(x=>x.id===id);
+    a.name=name; a.scenario=scenario;
+    renderAssets(); refreshDropdowns(); toast('✅ Asset "'+id+'" updated!');
+}
+function deleteAsset(id) {
+    if (!confirm('Delete asset '+id+'?\nThis cannot be undone.')) return;
+    assets = assets.filter(a=>a.id!==id);
+    renderAssets(); refreshDropdowns(); updateStats(); toast('🗑 Asset deleted.','#ef4444');
+}
+
+function editThreat(id) {
+    const t = threats.find(x=>x.id===id);
+    const card = document.getElementById('tr-'+id);
+    card.classList.add('editing');
+    card.querySelector('.rec-body').innerHTML = `
+        <input class="inline-field" id="et-name-${id}" value="${t.name}" placeholder="Threat Name">
+        <textarea class="inline-field" id="et-desc-${id}" rows="2">${t.desc}</textarea>
+        <div class="inline-field-row">
+          <select id="et-prop-${id}">
+            ${['Integrity','Confidentiality','Availability','Authenticity','Authorization'].map(p=>`<option ${p===t.prop?'selected':''}>${p}</option>`).join('')}
+          </select>
+          <select id="et-vec-${id}">
+            ${['Remote','Local','Physical'].map(v=>`<option ${v===t.vector?'selected':''}>${v}</option>`).join('')}
+          </select>
+        </div>`;
+    card.querySelector('.rec-actions').innerHTML = `
+        <button class="btn btn-sm btn-primary" style="font-size:11px" onclick="saveThreat('${id}')">💾 Save</button>
+        <button class="btn btn-sm btn-outline-secondary" style="font-size:11px" onclick="renderThreats()">Cancel</button>`;
+}
+function saveThreat(id) {
+    const name = document.getElementById('et-name-'+id).value.trim();
+    const desc = document.getElementById('et-desc-'+id).value.trim();
+    const prop = document.getElementById('et-prop-'+id).value;
+    const vector = document.getElementById('et-vec-'+id).value;
+    if (!name||!desc) { toast('⚠️ Fields cannot be empty.','#f59e0b'); return; }
+    const t = threats.find(x=>x.id===id);
+    t.name=name; t.desc=desc; t.prop=prop; t.vector=vector;
+    renderThreats(); refreshDropdowns(); toast('✅ Threat "'+id+'" updated!');
+}
+function deleteThreat(id) {
+    if (!confirm('Delete threat '+id+'?')) return;
+    threats = threats.filter(t=>t.id!==id);
+    renderThreats(); refreshDropdowns(); updateStats(); toast('🗑 Threat deleted.','#ef4444');
+}
+
+function editMitigation(id) {
+    const m = mitigations.find(x=>x.id===id);
+    const card = document.getElementById('mr-'+id);
+    card.classList.add('editing');
+    card.querySelector('.rec-body').innerHTML = `<textarea class="inline-field" id="em-strat-${id}" rows="2">${m.strat}</textarea>`;
+    card.querySelector('.rec-actions').innerHTML = `
+        <button class="btn btn-sm btn-primary" style="font-size:11px" onclick="saveMitigation('${id}')">💾 Save</button>
+        <button class="btn btn-sm btn-outline-secondary" style="font-size:11px" onclick="renderMitigations()">Cancel</button>`;
+}
+function saveMitigation(id) {
+    const strat = document.getElementById('em-strat-'+id).value.trim();
+    if (!strat) { toast('⚠️ Strategy cannot be empty.','#f59e0b'); return; }
+    mitigations.find(x=>x.id===id).strat = strat;
+    renderMitigations(); refreshDropdowns(); toast('✅ Mitigation "'+id+'" updated!');
+}
+function deleteMitigation(id) {
+    if (!confirm('Delete mitigation '+id+'?')) return;
+    mitigations = mitigations.filter(m=>m.id!==id);
+    renderMitigations(); refreshDropdowns(); updateStats(); toast('🗑 Mitigation deleted.','#ef4444');
+}
+
+// ── Dropdowns ──
+function refreshDropdowns() {
+    document.querySelectorAll('#taraBody tr').forEach(row => {
+        const sels = row.querySelectorAll('select');
+        const curA = sels[0].value, curT = sels[1].value, curM = sels[4].value;
+        sels[0].innerHTML = '<option value="">--</option>' + assets.map(a=>`<option value="${a.id}"${a.id===curA?' selected':''}>${a.id}</option>`).join('');
+        sels[1].innerHTML = '<option value="">--</option>' + threats.map(t=>`<option value="${t.id}"${t.id===curT?' selected':''}>${t.id}</option>`).join('');
+        sels[4].innerHTML = '<option value="">--</option>' + mitigations.map(m=>`<option value="${m.id}"${m.id===curM?' selected':''}>${m.id}</option>`).join('');
+    });
+}
+
+// ── Main table row ──
+function addRow() {
+    const body = document.getElementById('taraBody');
+    const row = document.createElement('tr');
+    row.innerHTML = `
+        <td>
+          <select class="form-select form-select-sm" onchange="syncAsset(this)"
+            onmousemove="showTaraTooltip(event,this,'asset')"
+            onmouseleave="hideTaraTooltip()">
+            <option value="">-- Select Asset --</option>
+            ${assets.map(a=>`<option value="${a.id}" title="${a.name} | ${a.scenario}">${a.id} — ${a.name}</option>`).join('')}
+          </select>
+        </td>
+        <td><div class="cell-name asset-name">--</div><div class="cell-sub asset-scenario"></div></td>
+        <td class="security-property text-center"><span class="prop-badge">--</span></td>
+        <td>
+          <select class="form-select form-select-sm" onchange="syncThreat(this)"
+            onmousemove="showTaraTooltip(event,this,'threat')"
+            onmouseleave="hideTaraTooltip()">
+            <option value="">-- Select Threat --</option>
+            ${threats.map(t=>`<option value="${t.id}" title="${t.name} | ${t.desc} | ${t.prop} | ${t.vector}">${t.id} — ${t.name}</option>`).join('')}
+          </select>
+        </td>
+        <td><div class="cell-name threat-name">--</div><div class="cell-sub threat-desc"></div></td>
+        <td class="attack-vector text-center"><span class="vec-badge">--</span></td>
+        <td><select class="form-select form-select-sm" onchange="calcRisk(this)">
+            <option value="">--</option><option value="4">Critical (4)</option><option value="3">High (3)</option>
+            <option value="2">Medium (2)</option><option value="1">Low (1)</option>
+        </select></td>
+        <td><select class="form-select form-select-sm" onchange="calcRisk(this)">
+            <option value="">--</option><option value="3">High (3)</option><option value="2">Medium (2)</option><option value="1">Low (1)</option>
+        </select></td>
+        <td class="text-center"><div class="risk-score-pill" style="background:var(--border);color:var(--text3);">--</div></td>
+        <td class="text-center"><span class="risk-badge" style="background:transparent;color:var(--text3);border:1px dashed var(--border);">--</span></td>
+        <td>
+          <select class="form-select form-select-sm" onchange="syncMit(this)"
+            onmousemove="showTaraTooltip(event,this,'mit')"
+            onmouseleave="hideTaraTooltip()">
+            <option value="">-- Select Mitigation --</option>
+            ${mitigations.map(m=>`<option value="${m.id}" title="${m.strat}">${m.id} — ${m.strat.substring(0,40)}...</option>`).join('')}
+          </select>
+        </td>
+        <td><div class="cell-sub mit-strat" style="color:var(--text2);">--</div></td>
+        <td><textarea class="row-notes" placeholder="Add notes..." rows="1"></textarea></td>
+        <td class="text-center">
+            <button class="btn-row-del" title="Delete row" onclick="deleteRowWithHistory(this)">×</button>
+        </td>
+    `;
+    body.appendChild(row);
+    updateStats();
+    applyFilters();
+    saveSession();
+}
+
+function syncAsset(el) {
+    const row = el.closest('tr');
+    const a = assets.find(i=>i.id===el.value);
+    row.querySelector('.asset-name').innerText = a ? a.name : '--';
+    row.querySelector('.asset-scenario').innerText = a ? a.scenario : '';
+    saveSession();
+}
+function syncThreat(el) {
+    const row = el.closest('tr');
+    const t = threats.find(i=>i.id===el.value);
+    row.querySelector('.threat-name').innerText = t ? t.name : '--';
+    row.querySelector('.threat-desc').innerText = t ? t.desc : '';
+    // Security property badge
+    const propEl = row.querySelector('.security-property');
+    const prop = t ? t.prop : '--';
+    propEl.innerHTML = `<span class="prop-badge prop-${prop}">${prop}</span>`;
+    // Attack vector badge
+    const vecEl = row.querySelector('.attack-vector');
+    const vec = t ? t.vector : '--';
+    vecEl.innerHTML = `<span class="vec-badge vec-${vec}">${vec}</span>`;
+    saveSession();
+}
+function syncMit(el) {
+    const row = el.closest('tr');
+    const m = mitigations.find(i=>i.id===el.value);
+    row.querySelector('.mit-strat').innerText = m ? m.strat : '--';
+    saveSession();
+}
+function calcRisk(el) {
+    const row = el.closest('tr');
+    const sels = row.querySelectorAll('select');
+    const scoreEl = row.querySelector('.risk-score-pill');
+    const badge = row.querySelector('.risk-badge');
+    const impactVal = sels[2].value;
+    const feasVal = sels[3].value;
+    if(!impactVal || !feasVal){
+        scoreEl.innerText='--';
+        scoreEl.style.background='var(--border)';
+        scoreEl.style.color='var(--text3)';
+        badge.innerText='--';
+        badge.className='risk-badge';
+        badge.style='background:transparent;color:var(--text3);border:1px dashed var(--border);';
+        updateStats(); return;
+    }
+    scoreEl.style.color='';
+    badge.style='';
+    const score = parseInt(impactVal) * parseInt(feasVal);
+    scoreEl.innerText = score;
+    if(score>=12){badge.innerText="CRITICAL";badge.className="risk-badge critical";scoreEl.style.background="linear-gradient(135deg,#7f1d1d,#991b1b)";}
+    else if(score>=8){badge.innerText="HIGH";badge.className="risk-badge high";scoreEl.style.background="linear-gradient(135deg,#be123c,#e11d48)";}
+    else if(score>=4){badge.innerText="MEDIUM";badge.className="risk-badge medium";scoreEl.style.background="linear-gradient(135deg,#b45309,#d97706)";}
+    else{badge.innerText="LOW";badge.className="risk-badge low";scoreEl.style.background="linear-gradient(135deg,#15803d,#16a34a)";}
+    updateStats();
+}
+
+// ── Export ──
+function exportToExcel() {
+    const rows = document.querySelectorAll('#taraBody tr');
+    if (!rows.length) { toast('⚠️ No entries to export.','#f59e0b'); return; }
+    const visibleRows = Array.from(rows).filter(r => r.style.display !== 'none');
+    if (!visibleRows.length) { toast('⚠️ No visible rows to export (all filtered out).','#f59e0b'); return; }
+    const data = [["Asset ID","Asset Name","Damage Scenario","Security Property","Threat ID","Threat Name","Threat Description","Attack Vector","Impact","Feasibility","Risk Score","Risk Level","Mitigation ID","Mitigation Strategy","Notes"]];
+    visibleRows.forEach(row => {
+        // only visible (non-filtered) rows
+        const sels = row.querySelectorAll('select');
+        const aId=sels[0]?.value||'', tId=sels[1]?.value||'', mitId=sels[4]?.value||'';
+        const aObj=assets.find(a=>a.id===aId), tObj=threats.find(t=>t.id===tId), mObj=mitigations.find(m=>m.id===mitId);
+        const propEl = row.querySelector('.security-property .prop-badge');
+        const vecEl = row.querySelector('.attack-vector .vec-badge');
+        const notes = row.querySelector('.row-notes')?.value || ''; data.push([aId,aObj?.name||'',aObj?.scenario||'',propEl?.innerText||'',tId,tObj?.name||'',tObj?.desc||'',vecEl?.innerText||'',sels[2]?.options[sels[2].selectedIndex]?.text||'',sels[3]?.options[sels[3].selectedIndex]?.text||'',row.querySelector('.risk-score-pill')?.innerText||'',row.querySelector('.risk-badge')?.innerText||'',mitId,mObj?.strat||'',notes]);
+    });
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(data);
+    ws['!cols'] = [{wch:8},{wch:32},{wch:42},{wch:18},{wch:8},{wch:28},{wch:46},{wch:12},{wch:14},{wch:12},{wch:10},{wch:10},{wch:12},{wch:52},{wch:40}];
+    XLSX.utils.book_append_sheet(wb, ws, "TARA Registry");
+    XLSX.writeFile(wb, "TARA_Registry_ISO21434.xlsx");
+    toast('✅ Excel exported!');
+}
+
+// ── Theme Toggle ──
+function toggleTheme() {
+    const isDark = document.body.classList.toggle('dark');
+    document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+    localStorage.setItem('taraTheme', isDark ? 'dark' : 'light');
+}
+(function() {
+    if (localStorage.getItem('taraTheme') === 'dark') {
+        document.body.classList.add('dark');
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('themeBtn');
+            if (btn) btn.textContent = '☀️';
+        });
+    }
+})();
+
+// ── History (localStorage — persistent) ──
+const HIST_KEY = 'taraHistory_v2';
+
+function getHistory() {
+    try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch(e){ return []; }
+}
+function saveHistory(hist) {
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(hist)); } catch(e){ console.warn('localStorage unavailable', e); }
+}
+
+function buildEntryFromRow(row) {
+    const sels = row.querySelectorAll('select');
+    const aId = sels[0]?.value || '';
+    const tId = sels[1]?.value || '';
+    const mitId = sels[4]?.value || '';
+    if (!aId && !tId) return null;
+    const aObj = assets.find(a=>a.id===aId);
+    const tObj = threats.find(t=>t.id===tId);
+    const mObj = mitigations.find(m=>m.id===mitId);
+    return {
+        id: 'H' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+        savedAt: new Date().toLocaleString(),
+        assetId: aId,
+        assetName: aObj?.name || '',
+        scenario: aObj?.scenario || '',
+        threatId: tId,
+        threatName: tObj?.name || '',
+        threatDesc: tObj?.desc || '',
+        secProp: tObj?.prop || '',
+        vector: tObj?.vector || '',
+        impact: sels[2]?.options[sels[2].selectedIndex]?.text || '',
+        feasibility: sels[3]?.options[sels[3].selectedIndex]?.text || '',
+        score: row.querySelector('.risk-score-pill')?.innerText || '',
+        level: row.querySelector('.risk-badge')?.innerText || '',
+        mitId,
+        mitStrat: mObj?.strat || '',
+        notes: row.querySelector('.row-notes')?.value || ''
+    };
+}
+
+function openHistory() {
+    renderHistoryPanel();
+    document.getElementById('histOverlay').classList.add('open');
+}
+function closeHistory() {
+    document.getElementById('histOverlay').classList.remove('open');
+}
+function histOverlayClick(e) {
+    if (e.target === document.getElementById('histOverlay')) closeHistory();
+}
+
+function renderHistoryPanel() {
+    const hist = getHistory();
+    const body = document.getElementById('histBody');
+    const countLabel = document.getElementById('histCountLabel');
+    countLabel.textContent = hist.length + ' entr' + (hist.length===1?'y':'ies') + ' saved';
+    if (!hist.length) {
+        body.innerHTML = '<div class="hist-empty"><div class="hist-empty-icon">📭</div><div>No history yet.<br><small>Entries are auto-saved when you delete a row, or when you close the app.</small></div></div>';
+        return;
+    }
+    const riskColors = {
+        CRITICAL: { bg:'#450a0a', color:'#fca5a5' },
+        HIGH:     { bg:'#fff1f2', color:'#be123c' },
+        MEDIUM:   { bg:'#fffbeb', color:'#b45309' },
+        LOW:      { bg:'#f0fdf4', color:'#15803d' }
+    };
+    body.innerHTML = hist.map((e,i) => {
+        const rc = riskColors[e.level] || { bg:'#e2e8f0', color:'#475569' };
+        const desc = e.threatDesc ? e.threatDesc.substring(0,80) + (e.threatDesc.length>80?'...':'') : '';
+        const strat = e.mitStrat ? e.mitStrat.substring(0,80) + (e.mitStrat.length>80?'...':'') : '';
+        return `<div class="hist-entry" id="hentry-${e.id}">
+            <div class="hist-num">#${hist.length - i}</div>
+            <div class="hist-content">
+                <div class="hist-row1">
+                    ${e.assetId ? `<span class="hist-badge" style="background:#dbeafe;color:#1d4ed8;">${e.assetId}</span>` : ''}
+                    ${e.threatId ? `<span class="hist-badge" style="background:#fce7f3;color:#9d174d;">${e.threatId}</span>` : ''}
+                    ${e.secProp ? `<span class="hist-badge chip-${e.secProp}">${e.secProp}</span>` : ''}
+                    ${e.vector ? `<span class="hist-badge chip-${e.vector}">${e.vector}</span>` : ''}
+                    ${e.level ? `<span class="hist-badge" style="background:${rc.bg};color:${rc.color};">⚡ ${e.level} · ${e.score}</span>` : ''}
+                    <span class="hist-time">🕒 ${e.savedAt}</span>
+                </div>
+                <div class="hist-details">
+                    ${e.assetName ? `<span>Asset:</span> ${e.assetName}${e.scenario ? ' — '+e.scenario : ''}<br>` : ''}
+                    ${e.threatName ? `<span>Threat:</span> ${e.threatName}${desc ? ' — '+desc : ''}<br>` : ''}
+                    ${e.impact ? `<span>Impact:</span> ${e.impact} &nbsp;|&nbsp; <span>Feasibility:</span> ${e.feasibility}<br>` : ''}
+                    ${e.mitId ? `<span>Mitigation:</span> ${e.mitId}${strat ? ' — '+strat : ''}<br>` : ''}
+                    ${e.notes ? `<span>Notes:</span> ${e.notes}` : ''}
+                </div>
+            </div>
+            <button class="hist-del-btn" onclick="deleteHistoryEntry('${e.id}')">🗑 Delete</button>
+        </div>`;
+    }).join('');
+}
+
+function deleteHistoryEntry(id) {
+    if (!confirm('Delete this history entry?')) return;
+    let hist = getHistory().filter(e => e.id !== id);
+    saveHistory(hist);
+    renderHistoryPanel();
+    toast('🗑 History entry deleted.', '#ef4444');
+}
+
+function clearAllHistory() {
+    if (!confirm('Clear ALL history entries? This cannot be undone.')) return;
+    localStorage.removeItem(HIST_KEY);
+    renderHistoryPanel();
+    toast('🗑 All history cleared.', '#ef4444');
+}
+
+function deleteRowWithHistory(btn) {
+    const row = btn.closest('tr');
+    const entry = buildEntryFromRow(row);
+    if (entry) {
+        const hist = getHistory();
+        hist.unshift(entry);
+        saveHistory(hist);
+    }
+    row.remove();
+    updateStats();
+    applyFilters();
+    saveSession();
+    toast('🗑 Row saved to history & deleted.', '#6366f1');
+}
+
+// Auto-save all current table rows to history on page unload
+window.addEventListener('beforeunload', function() {
+    const rows = document.querySelectorAll('#taraBody tr');
+    const hist = getHistory();
+    const newEntries = [];
+    rows.forEach(row => {
+        const entry = buildEntryFromRow(row);
+        if (entry) newEntries.push(entry);
+    });
+    if (newEntries.length > 0) {
+        // Add auto-save marker
+        newEntries.forEach(e => { e.autoSaved = true; e.savedAt = '[Auto-saved] ' + e.savedAt; });
+        const merged = [...newEntries, ...hist];
+        saveHistory(merged);
+    }
+});
+
+// ── Session Save & Restore ──
+const SESSION_KEY = 'taraSession_v2';
+
+function saveSession() {
+    if (_restoring) return; // don't save mid-restore
+    const rows = document.querySelectorAll('#taraBody tr');
+    const data = [];
+    rows.forEach(row => {
+        const sels = row.querySelectorAll('select');
+        const notes = row.querySelector('.row-notes')?.value || '';
+        data.push({
+            assetId: sels[0]?.value || '',
+            threatId: sels[1]?.value || '',
+            impact: sels[2]?.value || '',
+            feasibility: sels[3]?.value || '',
+            mitId: sels[4]?.value || '',
+            notes
+        });
+    });
+    try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(data));
+        // Update save indicator
+        const dot = document.getElementById('sessionDot');
+        if (dot) { dot.classList.remove('dirty'); }
+    } catch(e) {}
+}
+
+let _restoring = false;
+function restoreSession() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || '[]');
+        if (!saved.length) return;
+        _restoring = true;
+        // Clear existing rows
+        document.getElementById('taraBody').innerHTML = '';
+        saved.forEach(d => {
+            addRow();
+            const rows = document.querySelectorAll('#taraBody tr');
+            const row = rows[rows.length - 1];
+            const sels = row.querySelectorAll('select');
+            if (d.assetId) { sels[0].value = d.assetId; syncAsset(sels[0]); }
+            if (d.threatId) { sels[1].value = d.threatId; syncThreat(sels[1]); }
+            if (d.impact) sels[2].value = d.impact;
+            if (d.feasibility) sels[3].value = d.feasibility;
+            calcRisk(sels[2]);
+            if (d.mitId) { sels[4].value = d.mitId; syncMit(sels[4]); }
+            const notesEl = row.querySelector('.row-notes');
+            if (notesEl && d.notes) notesEl.value = d.notes;
+        });
+        updateStats();
+        applyFilters();
+        _restoring = false;
+        saveSession();
+        toast('🔄 Session restored — ' + saved.length + ' row' + (saved.length > 1 ? 's' : '') + ' loaded.', '#6366f1');
+    } catch(e) { _restoring = false; console.warn('Session restore failed', e); }
+}
+
+// ── Filter / Search ──
+function applyFilters() {
+    const risk = document.getElementById('filter-risk')?.value.toUpperCase() || '';
+    const vector = document.getElementById('filter-vector')?.value || '';
+    const prop = document.getElementById('filter-prop')?.value || '';
+    const search = (document.getElementById('filter-search')?.value || '').toLowerCase();
+    const rows = document.querySelectorAll('#taraBody tr');
+    let visible = 0;
+    rows.forEach(row => {
+        const riskBadge = (row.querySelector('.risk-badge')?.innerText || '').toUpperCase();
+        const vecBadge = row.querySelector('.vec-badge')?.innerText || '';
+        const propBadge = row.querySelector('.prop-badge')?.innerText || '';
+        const rowText = row.innerText.toLowerCase();
+        const matchRisk = !risk || riskBadge === risk;
+        const matchVec = !vector || vecBadge === vector;
+        const matchProp = !prop || propBadge === prop;
+        const matchSearch = !search || rowText.includes(search);
+        const show = matchRisk && matchVec && matchProp && matchSearch;
+        row.style.display = show ? '' : 'none';
+        if (show) visible++;
+    });
+    const total = rows.length;
+    const countEl = document.getElementById('filter-count');
+    if (countEl) countEl.textContent = (risk || vector || prop || search) ? `Showing ${visible} of ${total}` : '';
+}
+
+function clearFilters() {
+    ['filter-risk','filter-vector','filter-prop'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = '';
+    });
+    const s = document.getElementById('filter-search'); if (s) s.value = '';
+    document.querySelectorAll('#taraBody tr').forEach(r => r.style.display = '');
+    document.getElementById('filter-count').textContent = '';
+}
+
+// ── Clear Session ──
+function clearSession() {
+    if (!confirm('Clear the saved session? This will remove all current rows and cannot be undone.')) return;
+    localStorage.removeItem(SESSION_KEY);
+    document.getElementById('taraBody').innerHTML = '';
+    addRow();
+    updateStats();
+    toast('🗑 Session cleared — fresh start.', '#ef4444');
+}
+
+// ── Mark session dirty on any change ──
+document.addEventListener('change', function(e) {
+    if (e.target.closest('#taraBody')) {
+        saveSession();
+    }
+});
+document.addEventListener('input', function(e) {
+    if (e.target.classList.contains('row-notes')) {
+        saveSession();
+    }
+});
+
+
+// ═══════════════════════════════════════════════════════
+// TARA TOOLTIP — shows asset/threat/mit info on hover
+// ═══════════════════════════════════════════════════════
+const _tt = document.getElementById('taraTooltip');
+let _ttTimer = null;
+
+function hideTaraTooltip() {
+    clearTimeout(_ttTimer);
+    if (_tt) { _tt.classList.remove('show'); }
+}
+
+function positionTT(e) {
+    if (!_tt) return;
+    const x = e.clientX + 16;
+    const y = e.clientY + 10;
+    const maxX = window.innerWidth  - _tt.offsetWidth  - 12;
+    const maxY = window.innerHeight - _tt.offsetHeight - 12;
+    _tt.style.left = Math.min(x, maxX) + 'px';
+    _tt.style.top  = Math.max(8, Math.min(y, maxY)) + 'px';
+}
+
+function showTaraTooltip(e, selectEl, type) {
+    if (!_tt) return;
+    const val = selectEl.value;
+    if (!val) { hideTaraTooltip(); return; }
+
+    let html = '';
+
+    if (type === 'asset') {
+        const a = assets.find(i => i.id === val);
+        if (!a) { hideTaraTooltip(); return; }
+        html = `
+            <div class="tp-id" style="background:#1e3a5f;color:#93c5fd;">📦 ${a.id}</div>
+            <div class="tp-name">${a.name}</div>
+            <div class="tp-desc"><strong style="color:#64748b;">Damage Scenario:</strong><br>${a.scenario}</div>
+            <div class="tp-hint">ℹ️ This is the currently selected asset</div>`;
+
+    } else if (type === 'threat') {
+        const t = threats.find(i => i.id === val);
+        if (!t) { hideTaraTooltip(); return; }
+        const propBg = {Integrity:'#dbeafe|#1d4ed8',Confidentiality:'#f3e8ff|#7e22ce',Availability:'#fef9c3|#854d0e',Authenticity:'#dcfce7|#166534',Authorization:'#ffe4e6|#be123c'};
+        const vecBg  = {Remote:'#fef9c3|#854d0e',Local:'#dcfce7|#166534',Physical:'#fce7f3|#9d174d'};
+        const [pb,pt] = (propBg[t.prop] || '#e2e8f0|#475569').split('|');
+        const [vb,vt] = (vecBg[t.vector] || '#e2e8f0|#475569').split('|');
+        html = `
+            <div class="tp-id" style="background:#4a0d2e;color:#f9a8d4;">⚡ ${t.id}</div>
+            <div class="tp-name">${t.name}</div>
+            <div class="tp-desc">${t.desc}</div>
+            <div class="tp-badges">
+                <span class="tp-badge" style="background:${pb};color:${pt};">${t.prop}</span>
+                <span class="tp-badge" style="background:${vb};color:${vt};">${t.vector}</span>
+            </div>
+            <div class="tp-hint">ℹ️ This is the currently selected threat</div>`;
+
+    } else if (type === 'mit') {
+        const m = mitigations.find(i => i.id === val);
+        if (!m) { hideTaraTooltip(); return; }
+        html = `
+            <div class="tp-id" style="background:#052e16;color:#86efac;">🛡 ${m.id}</div>
+            <div class="tp-name">Mitigation Strategy</div>
+            <div class="tp-desc">${m.strat}</div>
+            <div class="tp-hint">ℹ️ This is the currently selected mitigation</div>`;
+    }
+
+    if (!html) { hideTaraTooltip(); return; }
+    _tt.innerHTML = html;
+    positionTT(e);
+    clearTimeout(_ttTimer);
+    _tt.classList.add('show');
+}
+
+// Also show tooltip when select value changes (so you see what you just picked)
+document.addEventListener('change', function(e) {
+    const sel = e.target;
+    if (!sel.matches('select')) return;
+    const row = sel.closest('tr');
+    if (!row) return;
+    const sels = row.querySelectorAll('select');
+    let type = null;
+    if (sel === sels[0]) type = 'asset';
+    else if (sel === sels[1]) type = 'threat';
+    else if (sel === sels[4]) type = 'mit';
+    if (!type || !sel.value) return;
+    // Show tooltip near the select for 3 seconds then auto-hide
+    const rect = sel.getBoundingClientRect();
+    const fakeEvent = { clientX: rect.left, clientY: rect.bottom + 4 };
+    showTaraTooltip(fakeEvent, sel, type);
+    clearTimeout(_ttTimer);
+    _ttTimer = setTimeout(hideTaraTooltip, 3500);
+});
+
+window.onload = () => {
+    const saved = localStorage.getItem(SESSION_KEY);
+    if (saved && JSON.parse(saved).length > 0) {
+        restoreSession();
+    } else {
+        addRow();
+        updateStats();
+    }
+};
+</script>
+
+<!-- HISTORY MODAL -->
+<div class="hist-overlay" id="histOverlay" onclick="histOverlayClick(event)">
+  <div class="hist-modal" id="histModal">
+    <div class="hist-header">
+      <div>
+        <h5>🕒 Entry History</h5>
+        <small style="opacity:.5;font-size:11px;font-weight:500;">Previously saved TARA registry entries — persists across sessions</small>
+      </div>
+      <button class="hbtn hbtn-ghost" style="padding:5px 12px;" onclick="closeHistory()">✕ Close</button>
+    </div>
+    <div class="hist-body" id="histBody"></div>
+    <div class="hist-footer">
+      <span class="hist-count-label" id="histCountLabel">0 entries saved</span>
+      <button class="hist-clear-btn" onclick="clearAllHistory()">🗑 Clear All History</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
